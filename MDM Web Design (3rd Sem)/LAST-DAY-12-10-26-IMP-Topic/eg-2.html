@@ -1,0 +1,48 @@
+<html>
+    <head>
+        <title>For Validation</title>
+    </head>
+    <body>
+        <h1>REGISTRATION FORM</h1>
+        <form method="post" onsubmit="return validation()"> <!--onsubmit is a semantic html imp in paper-->
+<input type="text" id="name" placeholder="Enter your name" value="12">
+<br><br>
+<input type="email" id="email" placeholder="Enter your email" value="">
+<br><br>
+<input type="text" id="mobile_no" placeholder="Enter mobile no.">
+<br><br>
+<input type="password" id="pass" placeholder="Enter your password">
+<br><br>
+<button type="submit">Register Now!</button>
+        </form>
+    </body>
+    <script>
+        function validation(){
+            let name = document.getElementById("name").value;
+            let em = document.getElementById("email").value;
+            let mob = document.getElementById("mobile_no").value;
+            let pas = document.getElementById("pass").value;
+            
+            if(name == ""){
+                alert("Error: Name is Required");
+                return false;
+            }
+            if(em == ""){
+                alert("Error: Email is Required");
+                return false;
+            }
+            if(!/^[0-9]{10}$/.test(mob)) <!--IMP in paper-->
+            {
+                alert("Error: Enter 10 digit Mobile no.");
+                return false;
+            }
+            if(pass.length < 6){
+                alert("Error: Password must be minimum 6 characters long");
+                return false;
+            }
+        }
+
+    </script>
+</html>
+<!--Question-->
+<!--1. what is the difference between placeholder and value-->

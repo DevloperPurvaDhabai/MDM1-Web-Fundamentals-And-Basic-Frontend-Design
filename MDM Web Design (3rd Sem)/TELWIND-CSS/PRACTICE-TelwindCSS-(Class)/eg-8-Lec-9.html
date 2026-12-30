@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Tailwind Responsive Layout Demo</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100">
+
+    <!-- Header -->
+    <header class="bg-blue-600 text-white p-4 text-center text-2xl font-bold">
+        Tailwind CSS Demo
+    </header>
+
+    <!-- Responsive Flexbox -->
+    <section class="m-5">
+        <h2 class="text-xl font-bold mb-3">
+            1. Responsive Flexbox
+        </h2>
+
+        <div class="flex flex-col md:flex-row gap-4">
+
+            <div class="bg-red-300 p-6 flex-1 text-center rounded">
+                Box 1
+            </div>
+
+            <div class="bg-green-300 p-6 flex-1 text-center rounded">
+                Box 2
+            </div>
+
+            <div class="bg-yellow-300 p-6 flex-1 text-center rounded">
+                Box 3
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Responsive Grid -->
+    <section class="m-5">
+
+        <h2 class="text-xl font-bold mb-3">
+            2. Responsive Grid
+        </h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+
+            <div class="bg-purple-300 p-5 text-center rounded">
+                Item 1
+            </div>
+
+            <div class="bg-purple-300 p-5 text-center rounded">
+                Item 2
+            </div>
+
+            <div class="bg-purple-300 p-5 text-center rounded">
+                Item 3
+            </div>
+
+            <div class="bg-purple-300 p-5 text-center rounded">
+                Item 4
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Positioning -->
+    <section class="m-5">
+
+        <h2 class="text-xl font-bold mb-3">
+            3. Positioning Utilities
+        </h2>
+
+        <div class="relative bg-gray-300 h-40 rounded">
+
+            <div class="absolute top-2 left-2 bg-red-500 text-white p-2 rounded">
+                Top Left
+            </div>
+
+            <div class="absolute bottom-2 right-2 bg-blue-500 text-white p-2 rounded">
+                Bottom Right
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Combining Flexbox and Grid -->
+    <section class="m-5">
+
+        <h2 class="text-xl font-bold mb-3">
+            4. Flexbox + Grid
+        </h2>
+
+        <div class="flex flex-col lg:flex-row gap-4">
+
+            <!-- Sidebar -->
+            <div class="bg-orange-300 p-5 w-full lg:w-1/4 rounded">
+                Sidebar
+            </div>
+
+            <!-- Grid -->
+            <div class="grid grid-cols-2 gap-4 flex-1">
+
+                <div class="bg-teal-300 p-5 text-center rounded">
+                    A
+                </div>
+
+                <div class="bg-teal-300 p-5 text-center rounded">
+                    B
+                </div>
+
+                <div class="bg-teal-300 p-5 text-center rounded">
+                    C
+                </div>
+
+                <div class="bg-teal-300 p-5 text-center rounded">
+                    D
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Class Reference Table -->
+    <section class="m-5">
+
+        <h2 class="text-xl font-bold mb-3">
+            Tailwind Classes Used
+        </h2>
+
+        <table class="w-full border border-gray-500 border-collapse">
+
+            <tr class="bg-blue-200">
+                <th class="border p-2">Class Name</th>
+                <th class="border p-2">Meaning</th>
+                <th class="border p-2">Why Used</th>
+            </tr>
+
+            <tr>
+                <td class="border p-2">flex</td>
+                <td class="border p-2">Creates Flexbox</td>
+                <td class="border p-2">Arrange items in a row or column</td>
+            </tr>
+
+            <tr>
+                <td class="border p-2">flex-col</td>
+                <td class="border p-2">Vertical layout</td>
+                <td class="border p-2">Stack items on small screens</td>
+            </tr>
+
+            <tr>
+                <td class="border p-2">md:flex-row</td>
+                <td class="border p-2">Horizontal layout on medium screens</td>
+                <td class="border p-2">Responsive layout</td>
+            </tr>
+
+            <tr>
+                <td class="border p-2">grid</td>
+                <td class="border p-2">Creates CSS Grid</td>
+                <td class="border p-2">Display items in rows and columns</td>
+            </tr>
+
+            <tr>
+                <td class="border p-2">grid-cols-1</td>
+                <td class="border p-2">One column</td>
+                <td class="border p-2">Mobile layout</td>
+            </tr>
+
+            <tr>
+                <td class="border p-2">md:grid-cols-2</td>
+                <td class="border p-2">Two columns on medium screens</td>
+                <td class="border p-2">Tablet layout</td>
+            </tr>
+
+            <tr>
+                <td class="border p-2">lg:grid-cols-4</td>
+                <td class="border p-2">Four columns on large screens</td>
+                <td class="border p-2">Desktop layout</td>
+            </tr>
+
+            <tr>
+                <td class="border p-2">relative</td>
+                <td class="border p-2">Relative positioning</td>
+                <td class="border p-2">Parent for absolute elements</td>
+            </tr>
+
+            <tr>
+                <td class="border p-2">absolute</td>
+                <td class="border p-2">Absolute positioning</td>
+                <td class="border p-2">Place items at exact positions</td>
+            </tr>
+
+            <tr>
+                <td class="border p-2">top-2 left-2</td>
+                <td class="border p-2">Move element from top and left</td>
+                <td class="border p-2">Position Top Left label</td>
+            </tr>
+
+            <tr>
+                <td class="border p-2">bottom-2 right-2</td>
+                <td class="border p-2">Move element from bottom and right</td>
+                <td class="border p-2">Position Bottom Right label</td>
+            </tr>
+
+            <tr>
+                <td class="border p-2">gap-4</td>
+                <td class="border p-2">Spacing between items</td>
+                <td class="border p-2">Improves readability</td>
+            </tr>
+
+            <tr>
+                <td class="border p-2">flex-1</td>
+                <td class="border p-2">Take available space</td>
+                <td class="border p-2">Equal width boxes</td>
+            </tr>
+
+            <tr>
+                <td class="border p-2">w-full</td>
+                <td class="border p-2">100% width</td>
+                <td class="border p-2">Full width on small screens</td>
+            </tr>
+
+            <tr>
+                <td class="border p-2">lg:w-1/4</td>
+                <td class="border p-2">25% width on large screens</td>
+                <td class="border p-2">Sidebar layout</td>
+            </tr>
+
+            <tr>
+                <td class="border p-2">rounded</td>
+                <td class="border p-2">Rounded corners</td>
+                <td class="border p-2">Better appearance</td>
+            </tr>
+
+            <tr>
+                <td class="border p-2">p-5</td>
+                <td class="border p-2">Padding</td>
+                <td class="border p-2">Space inside boxes</td>
+            </tr>
+
+            <tr>
+                <td class="border p-2">m-5</td>
+                <td class="border p-2">Margin</td>
+                <td class="border p-2">Space outside sections</td>
+            </tr>
+
+        </table>
+
+    </section>
+
+</body>
+</html>

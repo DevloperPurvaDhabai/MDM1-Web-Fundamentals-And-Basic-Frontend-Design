@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Royal Zayka | Premium Dining</title>
+    <style>
+        /* CSS VARIABLES FOR PREMIUM COLOR PALETTE */
+        :root {
+            --primary: #ffb703;
+            --primary-hover: #fb8500;
+            --bg-dark: #0f0f12;
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --card-border: rgba(255, 255, 255, 0.08);
+            --text-light: #f8f9fa;
+            --text-muted: #a0a0a5;
+        }
+
+        /* RESET & BASE STYLES */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { background-color: var(--bg-dark); color: var(--text-light); scroll-behavior: smooth; }
+        
+        /* PREMIUM NAVBAR */
+        header {
+            position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+            background: rgba(15, 15, 18, 0.85); backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--card-border);
+        }
+        nav {
+            max-width: 1200px; margin: 0 auto; padding: 20px;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .logo { font-size: 24px; font-weight: 700; color: var(--primary); letter-spacing: 1px; }
+        nav ul { list-style: none; display: flex; gap: 35px; }
+        nav a {
+            color: var(--text-light); text-decoration: none; font-size: 15px;
+            font-weight: 500; transition: color 0.3s; position: relative;
+        }
+        nav a:hover { color: var(--primary); }
+        nav a::after {
+            content: ''; position: absolute; width: 0; height: 2px;
+            bottom: -5px; left: 0; background-color: var(--primary);
+            transition: width 0.3s;
+        }
+        nav a:hover::after { width: 100%; }
+
+        /* MAIN LAYOUT CONTROL */
+        main { max-width: 1200px; margin: 100px auto 0; padding: 20px; }
+
+        /* FANCY HERO SECTION */
+        #home {
+            text-align: center; padding: 100px 20px;
+            background: radial-gradient(circle at center, rgba(255,183,3,0.15) 0%, rgba(0,0,0,0) 70%);
+        }
+        #home h1 { font-size: 56px; font-weight: 800; margin-bottom: 20px; letter-spacing: -1px; }
+        #home h1 span { color: var(--primary); }
+        #home p { color: var(--text-muted); font-size: 18px; max-width: 600px; margin: 0 auto 30px; }
+        .cta-btn {
+            display: inline-block; padding: 14px 32px; background: var(--primary);
+            color: #000; font-weight: 600; text-decoration: none; border-radius: 50px;
+            box-shadow: 0 8px 24px rgba(255, 183, 3, 0.3); transition: all 0.3s;
+        }
+        .cta-btn:hover { background: var(--primary-hover); transform: translateY(-3px); }
+
+        /* FANCY MENU GRID SECTION */
+        #menu { padding: 80px 0; }
+        .section-title { font-size: 36px; text-align: center; margin-bottom: 10px; font-weight: 700; }
+        .section-subtitle { text-align: center; color: var(--text-muted); margin-bottom: 50px; }
+        
+        .menu-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px;
+        }
+        .menu-item {
+            background: var(--card-bg); border: 1px solid var(--card-border);
+            padding: 30px; border-radius: 20px; position: relative; overflow: hidden;
+            transition: all 0.3s ease; backdrop-filter: blur(5px);
+        }
+        .menu-item:hover {
+            transform: translateY(-10px); border-color: var(--primary);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
+        }
+        .menu-item .tag {
+            position: absolute; top: 20px; right: 20px; background: rgba(255, 183, 3, 0.1);
+            color: var(--primary); padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 600;
+        }
+        .menu-item h3 { font-size: 22px; margin: 15px 0 10px; }
+        .menu-item p { color: var(--text-muted); font-size: 14px; margin-bottom: 20px; line-height: 1.6; }
+        .menu-footer { display: flex; justify-content: space-between; align-items: center; }
+        .price { font-size: 20px; font-weight: 700; color: var(--primary); }
+        
+        /* PREMIUM GLASSMORPHISM BOOK NOW SECTION */
+        #book-now { padding: 80px 0; display: flex; justify-content: center; }
+        .form-container {
+            background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.01) 100%);
+            border: 1px solid var(--card-border); padding: 50px; border-radius: 24px;
+            width: 100%; max-width: 600px; backdrop-filter: blur(10px);
+        }
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 30px; }
+        .full-width { grid-column: span 2; }
+        .form-group label { display: block; font-size: 13px; color: var(--text-muted); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 1px; }
+        .form-group input, .form-group select {
+            width: 100%; background: rgba(0, 0, 0, 0.3); border: 1px solid var(--card-border);
+            padding: 14px; border-radius: 10px; color: white; font-size: 15px; transition: border-color 0.3s;
+        }
+        .form-group input:focus, .form-group select:focus { outline: none; border-color: var(--primary); }
+        .submit-btn {
+            width: 100%; padding: 16px; background: var(--primary); border: none; border-radius: 10px;
+            color: #000; font-size: 16px; font-weight: 600; cursor: pointer; margin-top: 20px; transition: all 0.3s;
+        }
+        .submit-btn:hover { background: var(--primary-hover); transform: scale(1.01); }
+
+        /* SUCCESS MESSAGE BANNER */
+        .toast {
+            position: fixed; bottom: -100px; right: 30px; background: #2ec4b6; color: white;
+            padding: 15px 30px; border-radius: 10px; font-weight: 600; box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+            transition: bottom 0.5s ease; z-index: 2000;
+        }
+        .toast.show { bottom: 30px; }
+
+        /* FOOTER */
+        footer { border-top: 1px solid var(--card-border); text-align: center; padding: 40px; color: var(--text-muted); font-size: 14px; margin-top: 50px; }
+    </style>
+</head>
+<body>
+
+    <!-- NAV BAR -->
+    <header>
+        <nav>
+            <div class="logo">THE ROYAL ZAYKA</div>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#book-now">Book Now</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- HERO -->
+        <section id="home">
+            <h1>Crafting <span>Memorable</span> Culinary Experiences</h1>
+            <p>Experience the art of fine dining where modern aesthetics meet traditional luxury flavors.</p>
+            <a href="#book-now" class="cta-btn">Reserve A Table</a>
+        </section>
+
+        <!-- MENU -->
+        <section id="menu">
+            <h2 class="section-title">Our Curated Menu</h2>
+            <p class="section-subtitle">Exquisite dishes prepared by master chefs.</p>
+            
+            <div class="menu-grid">
+                <article class="menu-item">
+                    <span class="tag">Chef Special</span>
+                    <h3>Truffle Paneer Tikka</h3>
+                    <p>Slow-roasted cottage cheese infused with rich truffle oil and authentic smoked spices.</p>
+                    <div class="menu-footer">
+                        <span class="price">₹450</span>
+                    </div>
+                </article>
+
+                <article class="menu-item">
+                    <span class="tag">Popular</span>
+                    <h3>Royal Awadhi Biryani</h3>
+                    <p>Fragrant basmati rice layered with exotic seasonal greens and saffron extracts.</p>
+                    <div class="menu-footer">
+                        <span class="price">₹550</span>
+                    </div>
+                </article>
+
+                <article class="menu-item">
+                    <span class="tag">Classic</span>
+                    <h3>Gold Leaf Malai Kofta</h3>
+                    <p>Velvety rich cashew gravy featuring delicate kofta balls wrapped in edible gold foil.</p>
+                    <div class="menu-footer">
+                        <span class="price">₹600</span>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- BOOK NOW -->
+        <section id="book-now">
+            <div class="form-container">
+                <h2 class="section-title" style="text-align: left;">Secure Your Table</h2>
+                <p style="color: var(--text-muted); font-size: 14px;">Please fill in details to confirm your premium reservation slot.</p>
+                
+                <form id="resForm" onsubmit="showSuccess(event)">
+                    <div class="form-grid">
+                        <div class="form-group full-width">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" required placeholder="Enter your name">
+                        </div>
+                        <div class="form-group">
+                            <label for="guests">Guests count</label>
+                            <select id="guests">
+                                <option>1 Guest</option>
+                                <option>2 Guests</option>
+                                <option>4 Guests</option>
+                                <option>6+ Guests</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="date">Date</label>
+                            <input type="date" id="date" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="submit-btn">Complete Reservation</button>
+                </form>
+            </div>

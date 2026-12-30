@@ -1,0 +1,31 @@
+<html>
+    <head>
+        <title>For Validation</title>
+    </head>
+    <body>
+        <h1>REGISTRATION FORM</h1>
+        <form method="post" onsubmit="return validation()" action="https://google.com"> <!--onsubmit is a semantic html imp in paper-->
+<input type="text" id="name" placeholder="Enter your name">
+<br><br>
+<input type="email" id="email" placeholder="Enter your email">
+<br><br>
+<input type="text" id="mobile_no" placeholder="Enter mobile no.">
+<br><br>
+<input type="password" id="pass" placeholder="Enter your password">
+<br><br>
+<button type="submit">Register Now!</button>
+        </form>
+    </body>
+    <script>
+        function validation(){
+            let name = document.getElementById("name").value;
+            let em = document.getElementById("email").value;
+            let mob = document.getElementById("mobile_no").value;
+            let pas = document.getElementById("pass").value;
+            console.log(name + em + mob + pas);
+        }
+
+    </script>
+</html>
+<!--Question-->
+<!--1. what is the difference between placeholder and value-->

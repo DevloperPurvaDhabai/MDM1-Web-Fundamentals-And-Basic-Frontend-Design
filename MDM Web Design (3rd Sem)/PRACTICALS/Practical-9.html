@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <title>Student Manager - DOM Demo</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100">
+<div class="max-w-2xl mx-auto mt-10 p-5">
+    <h1 class="text-3xl font-bold text-center mb-6">🎓 Student Manager</h1>
+    <div class="bg-white p-6 rounded-lg shadow">
+        <h4 class="text-xl font-semibold mb-4">Add Student</h4>
+        <input type="text" id="studentName" class="w-full border rounded px-3 py-2 mb-3" placeholder="Enter student name">
+        <input type="text" id="studentCourse" class="w-full border rounded px-3 py-2 mb-3" placeholder="Enter course">
+        <button id="addButton" class="w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700" onclick="addStudent()">
+            Add Student
+        </button>
+    </div>
+    <div class="mt-6">
+        <h3 class="text-2xl font-semibold mb-4">Student List</h3>
+        <div id="studentList"></div>
+    </div>
+</div>
+<script>
+function addStudent() {
+    let name = document.getElementById("studentName").value;
+    let course = document.getElementById("studentCourse").value;
+    if (name == "" || course == "") {
+        alert("Please enter all details!");
+        return;
+    }
+    let card = document.createElement("div");
+    card.classList.add("bg-white", "p-4", "mb-3", "rounded-lg", "shadow");
+    let heading = document.createElement("h4");
+    heading.innerText = name;
+    heading.classList.add("text-lg", "font-bold");
+    let paragraph = document.createElement("p");
+    paragraph.innerText = "Course: " + course;
+    paragraph.classList.add("text-gray-600", "mb-3");
+    let deleteButton = document.createElement("button");
+    deleteButton.innerText = "Delete";
+    deleteButton.classList.add("bg-red-500", "text-white", "px-4", "py-1", "rounded", "hover:bg-red-600");
+    deleteButton.onclick = function() {
+        card.remove();
+    };
+    card.appendChild(heading);
+    card.appendChild(paragraph);
+    card.appendChild(deleteButton);
+    document.getElementById("studentList").appendChild(card);
+    document.getElementById("studentName").value = "";
+    document.getElementById("studentCourse").value = "";
+}
+</script>
+</body>
+</html>

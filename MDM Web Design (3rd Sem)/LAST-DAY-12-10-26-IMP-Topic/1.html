@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zayka Restaurant | Swad Jo Dil Choo Jaye</title>
+    <style>
+        /* Basic styling taaki page organized dikhe */
+        body { font-family: Arial, sans-serif; margin: 0; padding: 0; line-height: 1.6; }
+        header { background: #333; color: white; padding: 10px 20px; }
+        nav { display: flex; justify-content: space-between; align-items: center; }
+        nav ul { list-style: none; display: flex; gap: 20px; padding: 0; }
+        nav a { color: white; text-decoration: none; font-weight: bold; }
+        section { padding: 40px 20px; border-bottom: 1px solid #ddd; }
+        .menu-grid { display: flex; gap: 20px; flex-wrap: wrap; }
+        .menu-item { border: 1px solid #ccc; padding: 15px; border-radius: 5px; width: 200px; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; }
+        input, select, button { padding: 8px; width: 100%; max-width: 300px; }
+        button { background: #ff5722; color: white; border: none; cursor: pointer; font-size: 16px; }
+        footer { background: #222; color: white; text-align: center; padding: 15px; }
+    </style>
+</head>
+<body>
+
+    <!-- NAV BAR SECTION -->
+    <header>
+        <nav>
+            <div class="logo">
+                <h2>🍕 Zayka Restaurant</h2>
+            </div>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#book-now">Book Now</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- HERO SECTION -->
+        <section id="home">
+            <h1>Welcome to Zayka Restaurant</h1>
+            <p>Yahan aapko milega sabse swadisht aur taaza khana. Aaj hi apna table book karein!</p>
+        </section>
+
+        <!-- MENU SECTION -->
+        <section id="menu">
+            <h2>Hamara Special Menu</h2>
+            <p>Neeche diye gaye lajawab व्यंजन (dishes) me se apna pasandida khana chunein:</p>
+            
+            <div class="menu-grid">
+                <!-- Item 1 -->
+                <article class="menu-item">
+                    <h3>Paneer Tikka</h3>
+                    <p>Tandoor me paka hua masaledar paneer.</p>
+                    <strong>₹250</strong>
+                </article>
+
+                <!-- Item 2 -->
+                <article class="menu-item">
+                    <h3>Special Veg Biryani</h3>
+                    <p>Khushbudaar chawal aur chuni hui sabziyon ka sangam.</p>
+                    <strong>₹300</strong>
+                </article>
+
+                <!-- Item 3 -->
+                <article class="menu-item">
+                    <h3>Butter Naan</h3>
+                    <p>Makkhangiri se bharpoor naram naan.</p>
+                    <strong>₹50</strong>
+                </article>
+            </div>
+        </section>
+
+        <!-- BOOK NOW SECTION -->
+        <section id="book-now">
+            <h2>Table Reservation (Book Now)</h2>
+            <p>Pareshani se bachne ke liye apni seat pehle se reserve karein.</p>
+            
+            <form action="#" method="POST">
+                <div class="form-group">
+                    <label for="name">Aapka Naam:</label>
+                    <input type="text" id="name" name="name" required placeholder="Apna naam likhein">
+                </div>
+
+                <div class="form-group">
+                    <label for="guests">Mehmano ki sankhya (Guests):</label>
+                    <select id="guests" name="guests">
+                        <option value="1">1 Vyakti</option>
+                        <option value="2">2 Vyakti</option>
+                        <option value="4">4 Vyakti</option>
+                        <option value="6">6+ Vyakti</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="date">Tarikh (Date):</label>
+                    <input type="date" id="date" name="date" required>
+                </div>
+
+                <button type="submit">Confirm Booking</button>
+            </form>
+        </section>
+    </main>
+
+    <!-- FOOTER SECTION -->
+    <footer>
+        <p>&copy; 2026 Zayka Restaurant. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>

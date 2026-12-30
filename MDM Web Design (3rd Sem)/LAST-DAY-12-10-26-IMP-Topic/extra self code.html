@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clickable Tailwind Website</title>
+    <!-- Include Tailwind CSS via CDN -->
+    <script src="https://tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans flex flex-col min-h-screen">
+
+    <!-- Sticky Header & Active Navigation Links -->
+    <header class="bg-white/80 backdrop-blur-md shadow-sm sticky top-0 z-50 border-b border-slate-100">
+        <div class="max-w-4xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#home" class="text-xl font-black text-indigo-600 tracking-tight">LaunchPad</a>
+            <nav class="flex space-x-6 font-medium text-sm">
+                <a href="#home" class="text-indigo-600 hover:text-indigo-500 transition">Home</a>
+                <a href="#features" class="text-slate-500 hover:text-indigo-600 transition">Features</a>
+                <a href="#contact" class="text-slate-500 hover:text-indigo-600 transition">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content Sections -->
+    <main class="flex-grow max-w-4xl mx-auto px-6 w-full">
+        
+        <!-- 1. HOME SECTION -->
+        <section id="home" class="py-20 min-h-[60vh] flex flex-col justify-center items-start border-b border-slate-200">
+            <span class="text-xs font-bold uppercase tracking-widest text-indigo-600 bg-indigo-50 px-3 py-1 rounded-full mb-4">Welcome</span>
+            <h1 class="text-4xl sm:text-5xl font-extrabold text-slate-900 tracking-tight mb-4">Make things click instantly.</h1>
+            <p class="text-lg text-slate-600 max-w-xl mb-8 leading-relaxed">
+                Click the navigation links above to see the page smoothly scroll down to the exact section you want to read.
+            </p>
+            <a href="#features" class="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold px-6 py-3 rounded-xl transition shadow-lg shadow-indigo-600/20">
+                Explore Features ↓
+            </a>
+        </section>
+
+        <!-- 2. FEATURES SECTION -->
+        <section id="features" class="py-20 min-h-[60vh] flex flex-col justify-center border-b border-slate-200">
+            <h2 class="text-3xl font-bold text-slate-900 mb-2">Our Features</h2>
+            <p class="text-slate-600 mb-8">Everything you need to build fast, modern websites.</p>
+            
+            <div class="grid gap-6 sm:grid-cols-2 w-full">
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                    <h3 class="font-bold text-slate-900 mb-2">⚡ Utility-First</h3>
+                    <p class="text-sm text-slate-600">Style your site directly inside your HTML structure using utility classes.</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                    <h3 class="font-bold text-slate-900 mb-2">📱 Responsive</h3>
+                    <p class="text-sm text-slate-600">Mobile-friendly designs out of the box using straightforward screen prefixes.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. CONTACT SECTION -->
+        <section id="contact" class="py-20 min-h-[60vh] flex flex-col justify-center">
+            <h2 class="text-3xl font-bold text-slate-900 mb-2">Get in Touch</h2>
+            <p class="text-slate-600 mb-6">Have questions? Drop us a message below.</p>
+            
+            <form class="w-full max-w-md space-y-4" onsubmit="event.preventDefault(); alert('Message sent successfully!');">
+                <input type="email" placeholder="Enter your email" required class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 transition">
+                <button type="submit" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-medium py-3 rounded-xl transition">
+                    Send Message
+                </button>
+            </form>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 py-6 text-center text-xs mt-auto">
+        <p>&copy; 2026 LaunchPad. Built beautifully with Tailwind CSS.</p>
+    </footer>
+
+</body>
+</html>

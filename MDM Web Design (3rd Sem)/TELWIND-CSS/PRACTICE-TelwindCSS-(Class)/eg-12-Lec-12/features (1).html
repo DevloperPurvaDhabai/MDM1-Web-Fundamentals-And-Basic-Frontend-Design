@@ -1,0 +1,1641 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Responsive UI Student Support | Lecture 12</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        function handleImgError(img, title, id) {
+            img.onerror = null;
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400" viewBox="0 0 600 400"><defs><linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0f172a"/><stop offset="50%" stop-color="#312e81"/><stop offset="100%" stop-color="#701a75"/></linearGradient></defs><rect width="600" height="400" fill="url(#g)"/><rect x="20" y="20" width="560" height="360" rx="16" fill="none" stroke="#a855f7" stroke-width="2" stroke-dasharray="8 8" opacity="0.4"/><circle cx="300" cy="150" r="45" fill="#ec4899" opacity="0.3"/><path d="M220 300 Q 300 200 380 300" stroke="#818cf8" stroke-width="6" fill="none" opacity="0.5"/><text x="50%" y="45%" dominant-baseline="middle" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-size="22" font-weight="bold">${title}</text><text x="50%" y="60%" dominant-baseline="middle" text-anchor="middle" fill="#f472b6" font-family="monospace" font-size="14">Image ID: ${id} | Responsive UI Demo</text></svg>`;
+            img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+        }
+    </script>
+    <style>
+        /* Custom Gradient Scrollbar */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 10px;
+            height: 10px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #090d16;
+            border-radius: 8px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: linear-gradient(to bottom, #6366f1, #a855f7, #ec4899);
+            border-radius: 8px;
+            border: 2px solid #090d16;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(to bottom, #4f46e5, #9333ea, #db2777);
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans antialiased min-h-screen flex flex-col selection:bg-pink-500 selection:text-white">
+
+    <!-- COMMON HEADER / NAVBAR -->
+    <header class="sticky top-0 z-50 backdrop-blur-md bg-slate-900/80 border-b border-indigo-500/20 shadow-lg shadow-indigo-950/40">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Brand Logo with Gradient Text -->
+            <a href="index.html" class="flex items-center gap-3 group">
+                <div class="w-11 h-11 rounded-xl bg-gradient-to-tr from-indigo-600 via-purple-600 to-pink-500 p-0.5 shadow-md shadow-purple-500/30 group-hover:scale-105 transition-transform duration-300">
+                    <div class="w-full h-full bg-slate-950 rounded-[10px] flex items-center justify-center">
+                        <svg class="w-6 h-6 text-pink-400 group-hover:rotate-12 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path>
+                        </svg>
+                    </div>
+                </div>
+                <div class="flex flex-col">
+                    <span class="text-xl font-extrabold bg-gradient-to-r from-indigo-300 via-purple-300 to-pink-400 bg-clip-text text-transparent tracking-tight">ResponsiveUI</span>
+                    <span class="text-xs font-semibold text-indigo-400 tracking-widest uppercase">Student Masterclass</span>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation Links -->
+            <div class="hidden md:flex items-center gap-1 lg:gap-2">
+                <a href="./index (1).html" class="px-4 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-gradient-to-r hover:from-indigo-600/30 hover:to-purple-600/30 transition-all duration-200">Home</a>
+                <a href="./features (1).html" class="px-4 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-gradient-to-r hover:from-indigo-600/30 hover:to-purple-600/30 transition-all duration-200">Features</a>
+                <a href="./about-us.html" class="px-4 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-gradient-to-r hover:from-indigo-600/30 hover:to-purple-600/30 transition-all duration-200">About Us</a>
+                <a href="./contact-us (1).html" class="px-4 py-2 rounded-lg text-sm font-semibold bg-gradient-to-r from-indigo-500/20 to-purple-500/20 text-pink-300 border border-indigo-500/40 shadow-sm shadow-indigo-500/20">Contact Us</a>
+            </div>
+
+            <!-- Header CTA Button -->
+            <div class="hidden md:block">
+                <a href="contact-us.html" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold text-white bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 hover:from-indigo-500 hover:via-purple-500 hover:to-pink-500 shadow-lg shadow-purple-600/30 hover:shadow-purple-600/50 hover:scale-[1.02] transition-all duration-300">
+                    <span>Send Message</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                </a>
+            </div>
+
+            <!-- Mobile Menu Toggle Button -->
+            <button id="mobile-menu-btn" aria-label="Toggle Navigation Menu" class="md:hidden p-2.5 rounded-xl bg-slate-800/80 border border-slate-700 text-slate-300 hover:text-white focus:outline-none focus:ring-2 focus:ring-purple-500">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path id="menu-icon-bars" class="block" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    <path id="menu-icon-cross" class="hidden" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+        </nav>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-slate-900/95 border-b border-indigo-500/20 px-4 pt-3 pb-6 space-y-3 backdrop-blur-xl">
+            <a href="index.html" class="block px-4 py-2.5 rounded-lg text-base font-medium text-slate-300 hover:bg-slate-800 hover:text-white">Home</a>
+            <a href="features.html" class="block px-4 py-2.5 rounded-lg text-base font-medium text-slate-300 hover:bg-slate-800 hover:text-white">Features</a>
+            <a href="about-us.html" class="block px-4 py-2.5 rounded-lg text-base font-medium text-slate-300 hover:bg-slate-800 hover:text-white">About Us</a>
+            <a href="contact-us.html" class="block px-4 py-2.5 rounded-lg text-base font-semibold bg-gradient-to-r from-indigo-600/30 to-purple-600/30 text-pink-300 border border-indigo-500/30">Contact Us</a>
+            <div class="pt-2">
+                <a href="contact-us.html" class="block text-center w-full py-3 rounded-xl text-base font-bold text-white bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 shadow-md shadow-purple-600/30">Send Message</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-grow">
+
+        <!-- PAGE HERO -->
+        <section class="py-16 lg:py-24 bg-gradient-to-b from-slate-950 via-indigo-950/40 to-slate-950 relative overflow-hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6 relative z-10">
+                <span class="px-4 py-1.5 rounded-full text-xs font-bold text-pink-300 bg-gradient-to-r from-pink-500/20 via-purple-500/20 to-indigo-500/20 border border-pink-500/30 uppercase tracking-widest">
+                    Student Help & Feedback
+                </span>
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight">
+                    Get in Touch With <span class="bg-gradient-to-r from-indigo-400 via-purple-300 to-pink-400 bg-clip-text text-transparent">Our Instructors</span>
+                </h1>
+                <p class="text-slate-300 text-base sm:text-xl max-w-3xl mx-auto font-normal leading-relaxed">
+                    Have questions about combining layout components, alignment spacing rules, or mobile-first media queries? Send us a message below!
+                </p>
+            </div>
+        </section>
+
+        <!-- CONTACT GRID SECTION -->
+        <section class="py-16 bg-slate-950 border-t border-slate-800/80">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+                
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                    
+                    <!-- Left Side: Office Info Card with Picsum Photo ID 30 -->
+                    <div class="lg:col-span-5 space-y-6">
+                        <div class="rounded-3xl p-1 bg-gradient-to-b from-indigo-500 via-purple-500 to-pink-500 shadow-2xl overflow-hidden">
+                            <div class="bg-slate-900 rounded-[23px] overflow-hidden space-y-6 p-6 sm:p-8">
+                                <div class="relative rounded-xl overflow-hidden border border-slate-700">
+                                    <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=600&auto=format&fit=crop" onerror="handleImgError(this, 'UI Innovation Lab', '30')" alt="UI Innovation Lab" class="w-full h-48 object-cover">
+                                    <div class="absolute top-2 right-2 px-2 py-0.5 rounded text-[10px] font-mono bg-slate-950/80 text-pink-300 border border-purple-500/30">ID: 30</div>
+                                </div>
+
+                                <div class="space-y-4">
+                                    <h3 class="text-2xl font-bold text-white">Lecture 12 UI Support Lab</h3>
+                                    <p class="text-xs text-slate-300 leading-relaxed">
+                                        Visit our interactive web laboratory or reach out electronically for code reviews, assignment grading, and layout feedback.
+                                    </p>
+                                </div>
+
+                                <div class="space-y-4 pt-4 border-t border-slate-800 text-xs sm:text-sm">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-9 h-9 rounded-lg bg-gradient-to-tr from-indigo-600 to-purple-600 flex items-center justify-center text-white shrink-0">
+                                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                                        </div>
+                                        <div>
+                                            <p class="font-bold text-white">Campus Location</p>
+                                            <p class="text-slate-400 text-xs">Building B, Computer Science Department</p>
+                                        </div>
+                                    </div>
+
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-9 h-9 rounded-lg bg-gradient-to-tr from-purple-600 to-pink-600 flex items-center justify-center text-white shrink-0">
+                                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                                        </div>
+                                        <div>
+                                            <p class="font-bold text-white">Student Support Email</p>
+                                            <p class="text-slate-400 text-xs">lecture12.support@responsiveui.edu</p>
+                                        </div>
+                                    </div>
+
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-9 h-9 rounded-lg bg-gradient-to-tr from-pink-600 to-amber-500 flex items-center justify-center text-white shrink-0">
+                                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                        </div>
+                                        <div>
+                                            <p class="font-bold text-white">Office Hours</p>
+                                            <p class="text-slate-400 text-xs">Mon - Fri: 10:00 AM - 4:00 PM EST</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Side: Interactive Student Form -->
+                    <div class="lg:col-span-7">
+                        <div class="rounded-3xl p-1 bg-gradient-to-r from-purple-500 via-pink-500 to-amber-500 shadow-2xl">
+                            <div class="bg-slate-900 rounded-[23px] p-6 sm:p-10 space-y-6">
+                                <div class="space-y-2">
+                                    <h3 class="text-2xl font-bold text-white">Student Inquiry Form</h3>
+                                    <p class="text-xs text-slate-300">Fill out all fields below to request assistance from our teaching assistant team.</p>
+                                </div>
+
+                                <form onsubmit="event.preventDefault(); alert('Message sent successfully! Our TA team will respond within 24 hours.'); this.reset();" class="space-y-5">
+                                    
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                        <div class="space-y-1.5">
+                                            <label for="student-name" class="block text-xs font-bold uppercase tracking-wider text-indigo-300">Full Name</label>
+                                            <input type="text" id="student-name" required placeholder="John Doe" class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-pink-500 focus:ring-2 focus:ring-pink-500/40 transition-all">
+                                        </div>
+                                        <div class="space-y-1.5">
+                                            <label for="student-email" class="block text-xs font-bold uppercase tracking-wider text-purple-300">Student Email</label>
+                                            <input type="email" id="student-email" required placeholder="john.doe@student.edu" class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-pink-500 focus:ring-2 focus:ring-pink-500/40 transition-all">
+                                        </div>
+                                    </div>
+
+                                    <div class="space-y-1.5">
+                                        <label for="topic-select" class="block text-xs font-bold uppercase tracking-wider text-pink-300">Primary Learning Topic</label>
+                                        <select id="topic-select" class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white focus:outline-none focus:border-pink-500 focus:ring-2 focus:ring-pink-500/40 transition-all">
+                                            <option value="1">Topic 1: Combining Layout Components (Flexbox + Grid)</option>
+                                            <option value="2">Topic 2: Alignment & Spacing Best Practices</option>
+                                            <option value="3">Topic 3: Mobile-Friendly Interface Design</option>
+                                            <option value="other">General Course Question</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="space-y-1.5">
+                                        <label for="message" class="block text-xs font-bold uppercase tracking-wider text-amber-300">Question or Feedback</label>
+                                        <textarea id="message" rows="4" required placeholder="Type your layout or CSS question here..." class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-pink-500 focus:ring-2 focus:ring-pink-500/40 transition-all"></textarea>
+                                    </div>
+
+                                    <button type="submit" class="w-full py-4 rounded-xl text-base font-bold text-white bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 hover:from-indigo-500 hover:via-purple-500 hover:to-pink-500 shadow-xl shadow-purple-600/30 hover:shadow-purple-600/50 hover:scale-[1.01] transition-all duration-300 flex items-center justify-center gap-2">
+                                        <span>Submit Student Inquiry</span>
+                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path></svg>
+                                    </button>
+
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- STUDENT CLASS REFERENCE TABLE SECTION -->
+        <section id="class-reference" class="py-20 bg-slate-950 relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+                
+                <div class="text-center max-w-3xl mx-auto space-y-3">
+                    <span class="px-4 py-1.5 rounded-full text-xs font-bold text-pink-300 bg-pink-950 border border-pink-500/30 uppercase tracking-widest">Exhaustive Learning Table</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-white">
+                        Complete Tailwind CSS Class Reference Table for <span class="bg-gradient-to-r from-indigo-400 via-purple-300 to-pink-400 bg-clip-text text-transparent">Contact Us Page</span>
+                    </h2>
+                    <p class="text-slate-400 text-sm sm:text-base">
+                        Exhaustive tabular analysis covering <strong>EVERY single Tailwind class (215 total) and custom scrollbar utility</strong> used on this page for student mastery.
+                    </p>
+                </div>
+
+                <!-- Table Container with Gradient Border & Custom Gradient Scrollbar -->
+                <div class="rounded-2xl p-0.5 bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 shadow-2xl overflow-hidden">
+                    <div class="overflow-x-auto overflow-y-auto max-h-[500px] bg-slate-900 rounded-[15px] custom-scrollbar">
+                        <table class="w-full text-left text-xs sm:text-sm text-slate-300 border-collapse">
+                            <thead class="sticky top-0 z-20">
+                                <tr class="bg-gradient-to-r from-slate-950 via-indigo-950 to-purple-950 text-white uppercase text-[11px] tracking-wider border-b border-indigo-500/30 shadow-md">
+                                    <th class="py-4 px-4 font-bold text-indigo-400 text-center w-12 bg-slate-950">#</th>
+                                    <th class="py-4 px-4 font-bold text-pink-300 font-mono w-56 bg-slate-950">Class Name</th>
+                                    <th class="py-4 px-4 font-bold text-purple-300 min-w-[240px] bg-slate-950">What? (CSS Property & Meaning)</th>
+                                    <th class="py-4 px-4 font-bold text-amber-300 min-w-[300px] bg-slate-950">Why? (Educational Design Rationale)</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-800/80 font-normal">
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">1</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">absolute</td>
+                                    <td class="py-3 px-4">Sets CSS position property ('absolute').</td>
+                                    <td class="py-3 px-4">Controls element positioning context for overlays, badges, and sticky headers.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">2</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">antialiased</td>
+                                    <td class="py-3 px-4">Enables font anti-aliasing (-webkit-font-smoothing: antialiased).</td>
+                                    <td class="py-3 px-4">Improves text rendering sharpness on high-res displays.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">3</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">backdrop-blur-md</td>
+                                    <td class="py-3 px-4">Applies glassmorphism backdrop blur filter ('backdrop-blur-md').</td>
+                                    <td class="py-3 px-4">Maintains text contrast on translucent headers over scrolling content.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">4</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">backdrop-blur-xl</td>
+                                    <td class="py-3 px-4">Applies glassmorphism backdrop blur filter ('backdrop-blur-xl').</td>
+                                    <td class="py-3 px-4">Maintains text contrast on translucent headers over scrolling content.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">5</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">bg-clip-text</td>
+                                    <td class="py-3 px-4">Clips background fill to the shape of foreground text glyphs.</td>
+                                    <td class="py-3 px-4">Required to render gradient text headers.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">6</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">bg-gradient-to-b</td>
+                                    <td class="py-3 px-4">Sets background linear gradient direction ('bg-gradient-to-b').</td>
+                                    <td class="py-3 px-4">Establishes direction for vibrant visual color transitions.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">7</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">bg-gradient-to-r</td>
+                                    <td class="py-3 px-4">Sets background linear gradient direction ('bg-gradient-to-r').</td>
+                                    <td class="py-3 px-4">Establishes direction for vibrant visual color transitions.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">8</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">bg-gradient-to-tr</td>
+                                    <td class="py-3 px-4">Sets background linear gradient direction ('bg-gradient-to-tr').</td>
+                                    <td class="py-3 px-4">Establishes direction for vibrant visual color transitions.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">9</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">bg-slate-800/80</td>
+                                    <td class="py-3 px-4">Sets background color or opacity ('bg-slate-800/80').</td>
+                                    <td class="py-3 px-4">Styles container surface colors in dark theme palette.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">10</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">bg-slate-900</td>
+                                    <td class="py-3 px-4">Sets background color or opacity ('bg-slate-900').</td>
+                                    <td class="py-3 px-4">Styles container surface colors in dark theme palette.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">11</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">bg-slate-900/80</td>
+                                    <td class="py-3 px-4">Sets background color or opacity ('bg-slate-900/80').</td>
+                                    <td class="py-3 px-4">Styles container surface colors in dark theme palette.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">12</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">bg-slate-900/95</td>
+                                    <td class="py-3 px-4">Sets background color or opacity ('bg-slate-900/95').</td>
+                                    <td class="py-3 px-4">Styles container surface colors in dark theme palette.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">13</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">bg-slate-950</td>
+                                    <td class="py-3 px-4">Sets background color or opacity ('bg-slate-950').</td>
+                                    <td class="py-3 px-4">Styles container surface colors in dark theme palette.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">14</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">bg-slate-950/80</td>
+                                    <td class="py-3 px-4">Sets background color or opacity ('bg-slate-950/80').</td>
+                                    <td class="py-3 px-4">Styles container surface colors in dark theme palette.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">15</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">block</td>
+                                    <td class="py-3 px-4">Sets display property state ('block').</td>
+                                    <td class="py-3 px-4">Shows or hides elements conditionally across device viewports.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">16</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">border</td>
+                                    <td class="py-3 px-4">Applies border lines, border colors, or row dividers ('border').</td>
+                                    <td class="py-3 px-4">Creates visual structural section lines and card boundaries.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">17</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">border-b</td>
+                                    <td class="py-3 px-4">Applies border lines, border colors, or row dividers ('border-b').</td>
+                                    <td class="py-3 px-4">Creates visual structural section lines and card boundaries.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">18</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">border-indigo-500/20</td>
+                                    <td class="py-3 px-4">Applies border lines, border colors, or row dividers ('border-indigo-500/20').</td>
+                                    <td class="py-3 px-4">Creates visual structural section lines and card boundaries.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">19</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">border-indigo-500/30</td>
+                                    <td class="py-3 px-4">Applies border lines, border colors, or row dividers ('border-indigo-500/30').</td>
+                                    <td class="py-3 px-4">Creates visual structural section lines and card boundaries.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">20</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">border-indigo-500/40</td>
+                                    <td class="py-3 px-4">Applies border lines, border colors, or row dividers ('border-indigo-500/40').</td>
+                                    <td class="py-3 px-4">Creates visual structural section lines and card boundaries.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">21</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">border-pink-500/30</td>
+                                    <td class="py-3 px-4">Applies border lines, border colors, or row dividers ('border-pink-500/30').</td>
+                                    <td class="py-3 px-4">Creates visual structural section lines and card boundaries.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">22</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">border-purple-500/30</td>
+                                    <td class="py-3 px-4">Applies border lines, border colors, or row dividers ('border-purple-500/30').</td>
+                                    <td class="py-3 px-4">Creates visual structural section lines and card boundaries.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">23</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">border-slate-700</td>
+                                    <td class="py-3 px-4">Applies border lines, border colors, or row dividers ('border-slate-700').</td>
+                                    <td class="py-3 px-4">Creates visual structural section lines and card boundaries.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">24</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">border-slate-800</td>
+                                    <td class="py-3 px-4">Applies border lines, border colors, or row dividers ('border-slate-800').</td>
+                                    <td class="py-3 px-4">Creates visual structural section lines and card boundaries.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">25</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">border-slate-800/80</td>
+                                    <td class="py-3 px-4">Applies border lines, border colors, or row dividers ('border-slate-800/80').</td>
+                                    <td class="py-3 px-4">Creates visual structural section lines and card boundaries.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">26</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">border-t</td>
+                                    <td class="py-3 px-4">Applies border lines, border colors, or row dividers ('border-t').</td>
+                                    <td class="py-3 px-4">Creates visual structural section lines and card boundaries.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors bg-indigo-950/50">
+                                    <td class="py-3 px-4 text-center font-bold text-pink-400">27</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-pink-300">custom-scrollbar</td>
+                                    <td class="py-3 px-4">Custom CSS class styling Webkit scrollbar thumb with a vibrant 3-stop linear gradient (indigo to purple to pink) and dark track background.</td>
+                                    <td class="py-3 px-4">Applies theme-consistent gradient scrollbars to scrollable container elements.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">28</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">duration-200</td>
+                                    <td class="py-3 px-4">Controls CSS transition properties and timing ('duration-200').</td>
+                                    <td class="py-3 px-4">Ensures smooth state changes when user hovers over controls.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">29</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">duration-300</td>
+                                    <td class="py-3 px-4">Controls CSS transition properties and timing ('duration-300').</td>
+                                    <td class="py-3 px-4">Ensures smooth state changes when user hovers over controls.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">30</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">flex</td>
+                                    <td class="py-3 px-4">Applies display: flex flexbox layout container.</td>
+                                    <td class="py-3 px-4">Enables 1D alignment of child elements along row or column axes.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">31</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">flex-col</td>
+                                    <td class="py-3 px-4">Sets flex container direction ('flex-col').</td>
+                                    <td class="py-3 px-4">Arranges child components vertically in columns or horizontally in rows.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">32</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">flex-grow</td>
+                                    <td class="py-3 px-4">Sets flex item sizing behavior ('flex-grow').</td>
+                                    <td class="py-3 px-4">Pushes elements to fill available space or prevents unwanted shrinking.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">33</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">focus:border-pink-500</td>
+                                    <td class="py-3 px-4">Applies 'border-pink-500' when element receives keyboard or click focus. Applies border lines, border colors, or row dividers ('border-pink-500').</td>
+                                    <td class="py-3 px-4">Enhances form field focus feedback and keyboard accessibility.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">34</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">focus:outline-none</td>
+                                    <td class="py-3 px-4">Applies 'outline-none' when element receives keyboard or click focus. Tailwind CSS utility class 'outline-none'.</td>
+                                    <td class="py-3 px-4">Enhances form field focus feedback and keyboard accessibility.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">35</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">focus:ring-2</td>
+                                    <td class="py-3 px-4">Applies 'ring-2' when element receives keyboard or click focus. Tailwind CSS utility class 'ring-2'.</td>
+                                    <td class="py-3 px-4">Enhances form field focus feedback and keyboard accessibility.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">36</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">focus:ring-pink-500/40</td>
+                                    <td class="py-3 px-4">Applies 'ring-pink-500/40' when element receives keyboard or click focus. Tailwind CSS utility class 'ring-pink-500/40'.</td>
+                                    <td class="py-3 px-4">Enhances form field focus feedback and keyboard accessibility.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">37</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">focus:ring-purple-500</td>
+                                    <td class="py-3 px-4">Applies 'ring-purple-500' when element receives keyboard or click focus. Tailwind CSS utility class 'ring-purple-500'.</td>
+                                    <td class="py-3 px-4">Enhances form field focus feedback and keyboard accessibility.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">38</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">font-black</td>
+                                    <td class="py-3 px-4">Sets font weight or font family ('font-black').</td>
+                                    <td class="py-3 px-4">Emphasizes titles, bold headings, and monospaced code blocks.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">39</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">font-bold</td>
+                                    <td class="py-3 px-4">Sets font weight or font family ('font-bold').</td>
+                                    <td class="py-3 px-4">Emphasizes titles, bold headings, and monospaced code blocks.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">40</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">font-extrabold</td>
+                                    <td class="py-3 px-4">Sets font weight or font family ('font-extrabold').</td>
+                                    <td class="py-3 px-4">Emphasizes titles, bold headings, and monospaced code blocks.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">41</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">font-medium</td>
+                                    <td class="py-3 px-4">Sets font weight or font family ('font-medium').</td>
+                                    <td class="py-3 px-4">Emphasizes titles, bold headings, and monospaced code blocks.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">42</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">font-mono</td>
+                                    <td class="py-3 px-4">Sets font weight or font family ('font-mono').</td>
+                                    <td class="py-3 px-4">Emphasizes titles, bold headings, and monospaced code blocks.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">43</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">font-normal</td>
+                                    <td class="py-3 px-4">Sets font weight or font family ('font-normal').</td>
+                                    <td class="py-3 px-4">Emphasizes titles, bold headings, and monospaced code blocks.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">44</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">font-sans</td>
+                                    <td class="py-3 px-4">Sets font weight or font family ('font-sans').</td>
+                                    <td class="py-3 px-4">Emphasizes titles, bold headings, and monospaced code blocks.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">45</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">font-semibold</td>
+                                    <td class="py-3 px-4">Sets font weight or font family ('font-semibold').</td>
+                                    <td class="py-3 px-4">Emphasizes titles, bold headings, and monospaced code blocks.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">46</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">from-indigo-300</td>
+                                    <td class="py-3 px-4">Defines gradient color stop point ('from-indigo-300').</td>
+                                    <td class="py-3 px-4">Specifies color tones for multi-stop background and text gradients.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">47</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">from-indigo-400</td>
+                                    <td class="py-3 px-4">Defines gradient color stop point ('from-indigo-400').</td>
+                                    <td class="py-3 px-4">Specifies color tones for multi-stop background and text gradients.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">48</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">from-indigo-500</td>
+                                    <td class="py-3 px-4">Defines gradient color stop point ('from-indigo-500').</td>
+                                    <td class="py-3 px-4">Specifies color tones for multi-stop background and text gradients.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">49</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">from-indigo-500/20</td>
+                                    <td class="py-3 px-4">Defines gradient color stop point ('from-indigo-500/20').</td>
+                                    <td class="py-3 px-4">Specifies color tones for multi-stop background and text gradients.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">50</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">from-indigo-600</td>
+                                    <td class="py-3 px-4">Defines gradient color stop point ('from-indigo-600').</td>
+                                    <td class="py-3 px-4">Specifies color tones for multi-stop background and text gradients.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">51</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">from-indigo-600/30</td>
+                                    <td class="py-3 px-4">Defines gradient color stop point ('from-indigo-600/30').</td>
+                                    <td class="py-3 px-4">Specifies color tones for multi-stop background and text gradients.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">52</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">from-pink-500/20</td>
+                                    <td class="py-3 px-4">Defines gradient color stop point ('from-pink-500/20').</td>
+                                    <td class="py-3 px-4">Specifies color tones for multi-stop background and text gradients.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">53</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">from-pink-600</td>
+                                    <td class="py-3 px-4">Defines gradient color stop point ('from-pink-600').</td>
+                                    <td class="py-3 px-4">Specifies color tones for multi-stop background and text gradients.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">54</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">from-purple-500</td>
+                                    <td class="py-3 px-4">Defines gradient color stop point ('from-purple-500').</td>
+                                    <td class="py-3 px-4">Specifies color tones for multi-stop background and text gradients.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">55</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">from-purple-600</td>
+                                    <td class="py-3 px-4">Defines gradient color stop point ('from-purple-600').</td>
+                                    <td class="py-3 px-4">Specifies color tones for multi-stop background and text gradients.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">56</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">from-slate-950</td>
+                                    <td class="py-3 px-4">Defines gradient color stop point ('from-slate-950').</td>
+                                    <td class="py-3 px-4">Specifies color tones for multi-stop background and text gradients.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">57</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">gap-1</td>
+                                    <td class="py-3 px-4">Defines grid/flex spacing gaps or vertical element stacks ('gap-1').</td>
+                                    <td class="py-3 px-4">Enforces consistent whitespace rhythm between sibling elements.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">58</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">gap-12</td>
+                                    <td class="py-3 px-4">Defines grid/flex spacing gaps or vertical element stacks ('gap-12').</td>
+                                    <td class="py-3 px-4">Enforces consistent whitespace rhythm between sibling elements.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">59</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">gap-2</td>
+                                    <td class="py-3 px-4">Defines grid/flex spacing gaps or vertical element stacks ('gap-2').</td>
+                                    <td class="py-3 px-4">Enforces consistent whitespace rhythm between sibling elements.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">60</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">gap-3</td>
+                                    <td class="py-3 px-4">Defines grid/flex spacing gaps or vertical element stacks ('gap-3').</td>
+                                    <td class="py-3 px-4">Enforces consistent whitespace rhythm between sibling elements.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">61</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">gap-4</td>
+                                    <td class="py-3 px-4">Defines grid/flex spacing gaps or vertical element stacks ('gap-4').</td>
+                                    <td class="py-3 px-4">Enforces consistent whitespace rhythm between sibling elements.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">62</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">grid</td>
+                                    <td class="py-3 px-4">Applies display: grid multi-column layout container.</td>
+                                    <td class="py-3 px-4">Enables 2D grid component placement across columns and rows.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">63</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">grid-cols-1</td>
+                                    <td class="py-3 px-4">Defines grid template column counts ('grid-cols-1').</td>
+                                    <td class="py-3 px-4">Splits card grid layouts into multi-column responsive tracks.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">64</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">group</td>
+                                    <td class="py-3 px-4">Tailwind CSS utility class 'group'.</td>
+                                    <td class="py-3 px-4">Provides specialized utility styling for 'group'.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">65</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">group-hover:rotate-12</td>
+                                    <td class="py-3 px-4">Triggers 'rotate-12' on child when parent '.group' element is hovered. Tailwind CSS utility class 'rotate-12'.</td>
+                                    <td class="py-3 px-4">Coordinates synchronized multi-element hover animations.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">66</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">group-hover:scale-105</td>
+                                    <td class="py-3 px-4">Triggers 'scale-105' on child when parent '.group' element is hovered. Tailwind CSS utility class 'scale-105'.</td>
+                                    <td class="py-3 px-4">Coordinates synchronized multi-element hover animations.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">67</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">h-11</td>
+                                    <td class="py-3 px-4">Sets container height constraint 'h-11'.</td>
+                                    <td class="py-3 px-4">Controls vertical height bounds and scrolling triggers.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">68</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">h-20</td>
+                                    <td class="py-3 px-4">Sets container height constraint 'h-20'.</td>
+                                    <td class="py-3 px-4">Controls vertical height bounds and scrolling triggers.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">69</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">h-4</td>
+                                    <td class="py-3 px-4">Sets container height constraint 'h-4'.</td>
+                                    <td class="py-3 px-4">Controls vertical height bounds and scrolling triggers.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">70</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">h-48</td>
+                                    <td class="py-3 px-4">Sets container height constraint 'h-48'.</td>
+                                    <td class="py-3 px-4">Controls vertical height bounds and scrolling triggers.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">71</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">h-5</td>
+                                    <td class="py-3 px-4">Sets container height constraint 'h-5'.</td>
+                                    <td class="py-3 px-4">Controls vertical height bounds and scrolling triggers.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">72</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">h-6</td>
+                                    <td class="py-3 px-4">Sets container height constraint 'h-6'.</td>
+                                    <td class="py-3 px-4">Controls vertical height bounds and scrolling triggers.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">73</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">h-9</td>
+                                    <td class="py-3 px-4">Sets container height constraint 'h-9'.</td>
+                                    <td class="py-3 px-4">Controls vertical height bounds and scrolling triggers.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">74</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">h-full</td>
+                                    <td class="py-3 px-4">Sets container height constraint 'h-full'.</td>
+                                    <td class="py-3 px-4">Controls vertical height bounds and scrolling triggers.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">75</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">hidden</td>
+                                    <td class="py-3 px-4">Sets display property state ('hidden').</td>
+                                    <td class="py-3 px-4">Shows or hides elements conditionally across device viewports.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">76</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">hover:bg-gradient-to-r</td>
+                                    <td class="py-3 px-4">Triggers 'bg-gradient-to-r' on mouse hover state. Sets background linear gradient direction ('bg-gradient-to-r').</td>
+                                    <td class="py-3 px-4">Provides interactive hover feedback to enhance user experience.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">77</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">hover:bg-slate-800</td>
+                                    <td class="py-3 px-4">Triggers 'bg-slate-800' on mouse hover state. Sets background color or opacity ('bg-slate-800').</td>
+                                    <td class="py-3 px-4">Provides interactive hover feedback to enhance user experience.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">78</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">hover:from-indigo-500</td>
+                                    <td class="py-3 px-4">Triggers 'from-indigo-500' on mouse hover state. Defines gradient color stop point ('from-indigo-500').</td>
+                                    <td class="py-3 px-4">Provides interactive hover feedback to enhance user experience.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">79</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">hover:from-indigo-600/30</td>
+                                    <td class="py-3 px-4">Triggers 'from-indigo-600/30' on mouse hover state. Defines gradient color stop point ('from-indigo-600/30').</td>
+                                    <td class="py-3 px-4">Provides interactive hover feedback to enhance user experience.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">80</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">hover:scale-[1.01]</td>
+                                    <td class="py-3 px-4">Triggers 'scale-[1.01]' on mouse hover state. Tailwind CSS utility class 'scale-[1.01]'.</td>
+                                    <td class="py-3 px-4">Provides interactive hover feedback to enhance user experience.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">81</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">hover:scale-[1.02]</td>
+                                    <td class="py-3 px-4">Triggers 'scale-[1.02]' on mouse hover state. Tailwind CSS utility class 'scale-[1.02]'.</td>
+                                    <td class="py-3 px-4">Provides interactive hover feedback to enhance user experience.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">82</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">hover:shadow-purple-600/50</td>
+                                    <td class="py-3 px-4">Triggers 'shadow-purple-600/50' on mouse hover state. Applies drop shadow depth filter ('shadow-purple-600/50').</td>
+                                    <td class="py-3 px-4">Provides interactive hover feedback to enhance user experience.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">83</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">hover:text-white</td>
+                                    <td class="py-3 px-4">Triggers 'text-white' on mouse hover state. Sets text font size or color tone ('text-white').</td>
+                                    <td class="py-3 px-4">Provides interactive hover feedback to enhance user experience.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">84</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">hover:to-pink-500</td>
+                                    <td class="py-3 px-4">Triggers 'to-pink-500' on mouse hover state. Defines gradient color stop point ('to-pink-500').</td>
+                                    <td class="py-3 px-4">Provides interactive hover feedback to enhance user experience.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">85</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">hover:to-purple-600/30</td>
+                                    <td class="py-3 px-4">Triggers 'to-purple-600/30' on mouse hover state. Defines gradient color stop point ('to-purple-600/30').</td>
+                                    <td class="py-3 px-4">Provides interactive hover feedback to enhance user experience.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">86</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">hover:via-purple-500</td>
+                                    <td class="py-3 px-4">Triggers 'via-purple-500' on mouse hover state. Defines gradient color stop point ('via-purple-500').</td>
+                                    <td class="py-3 px-4">Provides interactive hover feedback to enhance user experience.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">87</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">inline-flex</td>
+                                    <td class="py-3 px-4">Applies display: inline-flex flexbox layout container.</td>
+                                    <td class="py-3 px-4">Enables 1D alignment of child elements along row or column axes.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">88</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">items-center</td>
+                                    <td class="py-3 px-4">Sets flex/grid alignment along main/cross axes ('items-center').</td>
+                                    <td class="py-3 px-4">Positions icons, logos, and buttons precisely.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">89</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">justify-between</td>
+                                    <td class="py-3 px-4">Sets flex/grid alignment along main/cross axes ('justify-between').</td>
+                                    <td class="py-3 px-4">Positions icons, logos, and buttons precisely.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">90</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">justify-center</td>
+                                    <td class="py-3 px-4">Sets flex/grid alignment along main/cross axes ('justify-center').</td>
+                                    <td class="py-3 px-4">Positions icons, logos, and buttons precisely.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">91</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">leading-relaxed</td>
+                                    <td class="py-3 px-4">Controls line-height spacing ('leading-relaxed').</td>
+                                    <td class="py-3 px-4">Improves line spacing for multi-line headings and paragraph copy.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">92</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">lg:col-span-5</td>
+                                    <td class="py-3 px-4">Applies 'col-span-5' only on lg screens (≥1024px). Sets grid item column span width ('col-span-5').</td>
+                                    <td class="py-3 px-4">Responsive layout adaptation: Allocates column width proportions inside grid layouts.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">93</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">lg:col-span-7</td>
+                                    <td class="py-3 px-4">Applies 'col-span-7' only on lg screens (≥1024px). Sets grid item column span width ('col-span-7').</td>
+                                    <td class="py-3 px-4">Responsive layout adaptation: Allocates column width proportions inside grid layouts.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">94</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">lg:gap-2</td>
+                                    <td class="py-3 px-4">Applies 'gap-2' only on lg screens (≥1024px). Defines grid/flex spacing gaps or vertical element stacks ('gap-2').</td>
+                                    <td class="py-3 px-4">Responsive layout adaptation: Enforces consistent whitespace rhythm between sibling elements.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">95</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">lg:grid-cols-12</td>
+                                    <td class="py-3 px-4">Applies 'grid-cols-12' only on lg screens (≥1024px). Defines grid template column counts ('grid-cols-12').</td>
+                                    <td class="py-3 px-4">Responsive layout adaptation: Splits card grid layouts into multi-column responsive tracks.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">96</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">lg:px-8</td>
+                                    <td class="py-3 px-4">Applies 'px-8' only on lg screens (≥1024px). Applies padding spacing rule 'px-8'.</td>
+                                    <td class="py-3 px-4">Responsive layout adaptation: Controls internal whitespace around element content.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">97</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">lg:py-24</td>
+                                    <td class="py-3 px-4">Applies 'py-24' only on lg screens (≥1024px). Applies padding spacing rule 'py-24'.</td>
+                                    <td class="py-3 px-4">Responsive layout adaptation: Controls internal whitespace around element content.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">98</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">lg:text-6xl</td>
+                                    <td class="py-3 px-4">Applies 'text-6xl' only on lg screens (≥1024px). Sets text font size or color tone ('text-6xl').</td>
+                                    <td class="py-3 px-4">Responsive layout adaptation: Establishes readable typographic hierarchy and contrast.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors bg-indigo-950/50">
+                                    <td class="py-3 px-4 text-center font-bold text-pink-400">99</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-pink-300">max-h-[500px]</td>
+                                    <td class="py-3 px-4">Sets container height constraint 'max-h-[500px]'.</td>
+                                    <td class="py-3 px-4">Controls vertical height bounds and scrolling triggers.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">100</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">max-w-3xl</td>
+                                    <td class="py-3 px-4">Sets container width constraint 'max-w-3xl'.</td>
+                                    <td class="py-3 px-4">Maintains element sizing bounds across screen resolutions.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">101</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">max-w-7xl</td>
+                                    <td class="py-3 px-4">Sets container width constraint 'max-w-7xl'.</td>
+                                    <td class="py-3 px-4">Maintains element sizing bounds across screen resolutions.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">102</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">md:block</td>
+                                    <td class="py-3 px-4">Applies 'block' only on md screens (≥768px). Sets display property state ('block').</td>
+                                    <td class="py-3 px-4">Responsive layout adaptation: Shows or hides elements conditionally across device viewports.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">103</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">md:flex</td>
+                                    <td class="py-3 px-4">Applies 'flex' only on md screens (≥768px). Applies display: flex flexbox layout container.</td>
+                                    <td class="py-3 px-4">Responsive layout adaptation: Enables 1D alignment of child elements along row or column axes.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">104</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">md:hidden</td>
+                                    <td class="py-3 px-4">Applies 'hidden' only on md screens (≥768px). Sets display property state ('hidden').</td>
+                                    <td class="py-3 px-4">Responsive layout adaptation: Shows or hides elements conditionally across device viewports.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">105</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">min-h-screen</td>
+                                    <td class="py-3 px-4">Sets container height constraint 'min-h-screen'.</td>
+                                    <td class="py-3 px-4">Controls vertical height bounds and scrolling triggers.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">106</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">mx-auto</td>
+                                    <td class="py-3 px-4">Sets left and right margin to auto (margin-left: auto; margin-right: auto;).</td>
+                                    <td class="py-3 px-4">Centers fixed-width block containers horizontally on the screen.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">107</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">object-cover</td>
+                                    <td class="py-3 px-4">Sets CSS object-fit to cover for images.</td>
+                                    <td class="py-3 px-4">Fills image containers without stretching or distorting aspect ratio.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">108</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">overflow-hidden</td>
+                                    <td class="py-3 px-4">Controls content clipping and scroll behavior ('overflow-hidden').</td>
+                                    <td class="py-3 px-4">Prevents layout breaking and enables custom scrollbars.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors bg-indigo-950/50">
+                                    <td class="py-3 px-4 text-center font-bold text-pink-400">109</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-pink-300">overflow-y-auto</td>
+                                    <td class="py-3 px-4">Controls content clipping and scroll behavior ('overflow-y-auto').</td>
+                                    <td class="py-3 px-4">Prevents layout breaking and enables custom scrollbars.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">110</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">p-0.5</td>
+                                    <td class="py-3 px-4">Applies padding spacing rule 'p-0.5'.</td>
+                                    <td class="py-3 px-4">Controls internal whitespace around element content.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">111</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">p-1</td>
+                                    <td class="py-3 px-4">Applies padding spacing rule 'p-1'.</td>
+                                    <td class="py-3 px-4">Controls internal whitespace around element content.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">112</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">p-2.5</td>
+                                    <td class="py-3 px-4">Applies padding spacing rule 'p-2.5'.</td>
+                                    <td class="py-3 px-4">Controls internal whitespace around element content.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">113</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">p-6</td>
+                                    <td class="py-3 px-4">Applies padding spacing rule 'p-6'.</td>
+                                    <td class="py-3 px-4">Controls internal whitespace around element content.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">114</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">pb-6</td>
+                                    <td class="py-3 px-4">Applies padding spacing rule 'pb-6'.</td>
+                                    <td class="py-3 px-4">Controls internal whitespace around element content.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">115</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">placeholder-slate-500</td>
+                                    <td class="py-3 px-4">Tailwind CSS utility class 'placeholder-slate-500'.</td>
+                                    <td class="py-3 px-4">Provides specialized utility styling for 'placeholder-slate-500'.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">116</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">pt-2</td>
+                                    <td class="py-3 px-4">Applies padding spacing rule 'pt-2'.</td>
+                                    <td class="py-3 px-4">Controls internal whitespace around element content.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">117</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">pt-3</td>
+                                    <td class="py-3 px-4">Applies padding spacing rule 'pt-3'.</td>
+                                    <td class="py-3 px-4">Controls internal whitespace around element content.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">118</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">pt-4</td>
+                                    <td class="py-3 px-4">Applies padding spacing rule 'pt-4'.</td>
+                                    <td class="py-3 px-4">Controls internal whitespace around element content.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">119</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">px-2</td>
+                                    <td class="py-3 px-4">Applies padding spacing rule 'px-2'.</td>
+                                    <td class="py-3 px-4">Controls internal whitespace around element content.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">120</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">px-4</td>
+                                    <td class="py-3 px-4">Applies padding spacing rule 'px-4'.</td>
+                                    <td class="py-3 px-4">Controls internal whitespace around element content.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">121</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">px-5</td>
+                                    <td class="py-3 px-4">Applies padding spacing rule 'px-5'.</td>
+                                    <td class="py-3 px-4">Controls internal whitespace around element content.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">122</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">py-0.5</td>
+                                    <td class="py-3 px-4">Applies padding spacing rule 'py-0.5'.</td>
+                                    <td class="py-3 px-4">Controls internal whitespace around element content.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">123</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">py-1.5</td>
+                                    <td class="py-3 px-4">Applies padding spacing rule 'py-1.5'.</td>
+                                    <td class="py-3 px-4">Controls internal whitespace around element content.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">124</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">py-16</td>
+                                    <td class="py-3 px-4">Applies padding spacing rule 'py-16'.</td>
+                                    <td class="py-3 px-4">Controls internal whitespace around element content.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">125</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">py-2</td>
+                                    <td class="py-3 px-4">Applies padding spacing rule 'py-2'.</td>
+                                    <td class="py-3 px-4">Controls internal whitespace around element content.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">126</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">py-2.5</td>
+                                    <td class="py-3 px-4">Applies padding spacing rule 'py-2.5'.</td>
+                                    <td class="py-3 px-4">Controls internal whitespace around element content.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">127</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">py-3</td>
+                                    <td class="py-3 px-4">Applies padding spacing rule 'py-3'.</td>
+                                    <td class="py-3 px-4">Controls internal whitespace around element content.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">128</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">py-4</td>
+                                    <td class="py-3 px-4">Applies padding spacing rule 'py-4'.</td>
+                                    <td class="py-3 px-4">Controls internal whitespace around element content.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">129</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">relative</td>
+                                    <td class="py-3 px-4">Sets CSS position property ('relative').</td>
+                                    <td class="py-3 px-4">Controls element positioning context for overlays, badges, and sticky headers.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">130</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">right-2</td>
+                                    <td class="py-3 px-4">Controls offset coordinates or z-index stacking ('right-2').</td>
+                                    <td class="py-3 px-4">Positions floating badges and ensures sticky headers stay on top.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">131</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">rounded</td>
+                                    <td class="py-3 px-4">Sets border radius curved corners ('rounded').</td>
+                                    <td class="py-3 px-4">Softens card edges, badges, and buttons for modern aesthetic.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">132</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">rounded-3xl</td>
+                                    <td class="py-3 px-4">Sets border radius curved corners ('rounded-3xl').</td>
+                                    <td class="py-3 px-4">Softens card edges, badges, and buttons for modern aesthetic.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">133</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">rounded-[10px]</td>
+                                    <td class="py-3 px-4">Sets border radius curved corners ('rounded-[10px]').</td>
+                                    <td class="py-3 px-4">Softens card edges, badges, and buttons for modern aesthetic.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">134</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">rounded-[23px]</td>
+                                    <td class="py-3 px-4">Sets border radius curved corners ('rounded-[23px]').</td>
+                                    <td class="py-3 px-4">Softens card edges, badges, and buttons for modern aesthetic.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">135</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">rounded-full</td>
+                                    <td class="py-3 px-4">Sets border radius curved corners ('rounded-full').</td>
+                                    <td class="py-3 px-4">Softens card edges, badges, and buttons for modern aesthetic.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">136</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">rounded-lg</td>
+                                    <td class="py-3 px-4">Sets border radius curved corners ('rounded-lg').</td>
+                                    <td class="py-3 px-4">Softens card edges, badges, and buttons for modern aesthetic.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">137</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">rounded-xl</td>
+                                    <td class="py-3 px-4">Sets border radius curved corners ('rounded-xl').</td>
+                                    <td class="py-3 px-4">Softens card edges, badges, and buttons for modern aesthetic.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">138</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">scroll-smooth</td>
+                                    <td class="py-3 px-4">Applies CSS scroll-behavior: smooth.</td>
+                                    <td class="py-3 px-4">Smoothly scrolls page when clicking anchor link targets.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">139</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">selection:bg-pink-500</td>
+                                    <td class="py-3 px-4">Sets user text highlight selection styles ('bg-pink-500').</td>
+                                    <td class="py-3 px-4">Customizes brand appearance when students highlight text content.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">140</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">selection:text-white</td>
+                                    <td class="py-3 px-4">Sets user text highlight selection styles ('text-white').</td>
+                                    <td class="py-3 px-4">Customizes brand appearance when students highlight text content.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">141</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">shadow-2xl</td>
+                                    <td class="py-3 px-4">Applies drop shadow depth filter ('shadow-2xl').</td>
+                                    <td class="py-3 px-4">Generates glowing visual depth beneath cards and buttons.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">142</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">shadow-indigo-500/20</td>
+                                    <td class="py-3 px-4">Applies drop shadow depth filter ('shadow-indigo-500/20').</td>
+                                    <td class="py-3 px-4">Generates glowing visual depth beneath cards and buttons.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">143</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">shadow-indigo-950/40</td>
+                                    <td class="py-3 px-4">Applies drop shadow depth filter ('shadow-indigo-950/40').</td>
+                                    <td class="py-3 px-4">Generates glowing visual depth beneath cards and buttons.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">144</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">shadow-lg</td>
+                                    <td class="py-3 px-4">Applies drop shadow depth filter ('shadow-lg').</td>
+                                    <td class="py-3 px-4">Generates glowing visual depth beneath cards and buttons.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">145</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">shadow-md</td>
+                                    <td class="py-3 px-4">Applies drop shadow depth filter ('shadow-md').</td>
+                                    <td class="py-3 px-4">Generates glowing visual depth beneath cards and buttons.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">146</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">shadow-purple-500/30</td>
+                                    <td class="py-3 px-4">Applies drop shadow depth filter ('shadow-purple-500/30').</td>
+                                    <td class="py-3 px-4">Generates glowing visual depth beneath cards and buttons.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">147</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">shadow-purple-600/30</td>
+                                    <td class="py-3 px-4">Applies drop shadow depth filter ('shadow-purple-600/30').</td>
+                                    <td class="py-3 px-4">Generates glowing visual depth beneath cards and buttons.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">148</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">shadow-sm</td>
+                                    <td class="py-3 px-4">Applies drop shadow depth filter ('shadow-sm').</td>
+                                    <td class="py-3 px-4">Generates glowing visual depth beneath cards and buttons.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">149</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">shadow-xl</td>
+                                    <td class="py-3 px-4">Applies drop shadow depth filter ('shadow-xl').</td>
+                                    <td class="py-3 px-4">Generates glowing visual depth beneath cards and buttons.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">150</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">shrink-0</td>
+                                    <td class="py-3 px-4">Sets flex item sizing behavior ('shrink-0').</td>
+                                    <td class="py-3 px-4">Pushes elements to fill available space or prevents unwanted shrinking.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">151</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">sm:grid-cols-2</td>
+                                    <td class="py-3 px-4">Applies 'grid-cols-2' only on sm screens (≥640px). Defines grid template column counts ('grid-cols-2').</td>
+                                    <td class="py-3 px-4">Responsive layout adaptation: Splits card grid layouts into multi-column responsive tracks.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">152</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">sm:p-10</td>
+                                    <td class="py-3 px-4">Applies 'p-10' only on sm screens (≥640px). Applies padding spacing rule 'p-10'.</td>
+                                    <td class="py-3 px-4">Responsive layout adaptation: Controls internal whitespace around element content.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">153</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">sm:p-8</td>
+                                    <td class="py-3 px-4">Applies 'p-8' only on sm screens (≥640px). Applies padding spacing rule 'p-8'.</td>
+                                    <td class="py-3 px-4">Responsive layout adaptation: Controls internal whitespace around element content.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">154</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">sm:px-6</td>
+                                    <td class="py-3 px-4">Applies 'px-6' only on sm screens (≥640px). Applies padding spacing rule 'px-6'.</td>
+                                    <td class="py-3 px-4">Responsive layout adaptation: Controls internal whitespace around element content.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">155</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">sm:text-5xl</td>
+                                    <td class="py-3 px-4">Applies 'text-5xl' only on sm screens (≥640px). Sets text font size or color tone ('text-5xl').</td>
+                                    <td class="py-3 px-4">Responsive layout adaptation: Establishes readable typographic hierarchy and contrast.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">156</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">sm:text-sm</td>
+                                    <td class="py-3 px-4">Applies 'text-sm' only on sm screens (≥640px). Sets text font size or color tone ('text-sm').</td>
+                                    <td class="py-3 px-4">Responsive layout adaptation: Establishes readable typographic hierarchy and contrast.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">157</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">sm:text-xl</td>
+                                    <td class="py-3 px-4">Applies 'text-xl' only on sm screens (≥640px). Sets text font size or color tone ('text-xl').</td>
+                                    <td class="py-3 px-4">Responsive layout adaptation: Establishes readable typographic hierarchy and contrast.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">158</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">space-y-1.5</td>
+                                    <td class="py-3 px-4">Defines grid/flex spacing gaps or vertical element stacks ('space-y-1.5').</td>
+                                    <td class="py-3 px-4">Enforces consistent whitespace rhythm between sibling elements.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">159</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">space-y-12</td>
+                                    <td class="py-3 px-4">Defines grid/flex spacing gaps or vertical element stacks ('space-y-12').</td>
+                                    <td class="py-3 px-4">Enforces consistent whitespace rhythm between sibling elements.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">160</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">space-y-2</td>
+                                    <td class="py-3 px-4">Defines grid/flex spacing gaps or vertical element stacks ('space-y-2').</td>
+                                    <td class="py-3 px-4">Enforces consistent whitespace rhythm between sibling elements.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">161</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">space-y-3</td>
+                                    <td class="py-3 px-4">Defines grid/flex spacing gaps or vertical element stacks ('space-y-3').</td>
+                                    <td class="py-3 px-4">Enforces consistent whitespace rhythm between sibling elements.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">162</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">space-y-4</td>
+                                    <td class="py-3 px-4">Defines grid/flex spacing gaps or vertical element stacks ('space-y-4').</td>
+                                    <td class="py-3 px-4">Enforces consistent whitespace rhythm between sibling elements.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">163</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">space-y-5</td>
+                                    <td class="py-3 px-4">Defines grid/flex spacing gaps or vertical element stacks ('space-y-5').</td>
+                                    <td class="py-3 px-4">Enforces consistent whitespace rhythm between sibling elements.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">164</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">space-y-6</td>
+                                    <td class="py-3 px-4">Defines grid/flex spacing gaps or vertical element stacks ('space-y-6').</td>
+                                    <td class="py-3 px-4">Enforces consistent whitespace rhythm between sibling elements.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">165</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">sticky</td>
+                                    <td class="py-3 px-4">Sets CSS position property ('sticky').</td>
+                                    <td class="py-3 px-4">Controls element positioning context for overlays, badges, and sticky headers.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">166</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">text-2xl</td>
+                                    <td class="py-3 px-4">Sets text font size or color tone ('text-2xl').</td>
+                                    <td class="py-3 px-4">Establishes readable typographic hierarchy and contrast.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">167</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">text-4xl</td>
+                                    <td class="py-3 px-4">Sets text font size or color tone ('text-4xl').</td>
+                                    <td class="py-3 px-4">Establishes readable typographic hierarchy and contrast.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">168</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">text-[10px]</td>
+                                    <td class="py-3 px-4">Sets text font size or color tone ('text-[10px]').</td>
+                                    <td class="py-3 px-4">Establishes readable typographic hierarchy and contrast.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">169</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">text-amber-300</td>
+                                    <td class="py-3 px-4">Sets text font size or color tone ('text-amber-300').</td>
+                                    <td class="py-3 px-4">Establishes readable typographic hierarchy and contrast.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">170</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">text-base</td>
+                                    <td class="py-3 px-4">Sets text font size or color tone ('text-base').</td>
+                                    <td class="py-3 px-4">Establishes readable typographic hierarchy and contrast.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">171</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">text-center</td>
+                                    <td class="py-3 px-4">Sets text font size or color tone ('text-center').</td>
+                                    <td class="py-3 px-4">Establishes readable typographic hierarchy and contrast.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">172</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">text-indigo-300</td>
+                                    <td class="py-3 px-4">Sets text font size or color tone ('text-indigo-300').</td>
+                                    <td class="py-3 px-4">Establishes readable typographic hierarchy and contrast.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">173</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">text-indigo-400</td>
+                                    <td class="py-3 px-4">Sets text font size or color tone ('text-indigo-400').</td>
+                                    <td class="py-3 px-4">Establishes readable typographic hierarchy and contrast.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">174</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">text-pink-300</td>
+                                    <td class="py-3 px-4">Sets text font size or color tone ('text-pink-300').</td>
+                                    <td class="py-3 px-4">Establishes readable typographic hierarchy and contrast.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">175</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">text-pink-400</td>
+                                    <td class="py-3 px-4">Sets text font size or color tone ('text-pink-400').</td>
+                                    <td class="py-3 px-4">Establishes readable typographic hierarchy and contrast.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">176</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">text-purple-300</td>
+                                    <td class="py-3 px-4">Sets text font size or color tone ('text-purple-300').</td>
+                                    <td class="py-3 px-4">Establishes readable typographic hierarchy and contrast.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">177</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">text-slate-100</td>
+                                    <td class="py-3 px-4">Sets text font size or color tone ('text-slate-100').</td>
+                                    <td class="py-3 px-4">Establishes readable typographic hierarchy and contrast.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">178</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">text-slate-300</td>
+                                    <td class="py-3 px-4">Sets text font size or color tone ('text-slate-300').</td>
+                                    <td class="py-3 px-4">Establishes readable typographic hierarchy and contrast.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">179</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">text-slate-400</td>
+                                    <td class="py-3 px-4">Sets text font size or color tone ('text-slate-400').</td>
+                                    <td class="py-3 px-4">Establishes readable typographic hierarchy and contrast.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">180</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">text-sm</td>
+                                    <td class="py-3 px-4">Sets text font size or color tone ('text-sm').</td>
+                                    <td class="py-3 px-4">Establishes readable typographic hierarchy and contrast.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">181</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">text-transparent</td>
+                                    <td class="py-3 px-4">Makes foreground text color transparent (color: transparent;).</td>
+                                    <td class="py-3 px-4">Allows background text gradients to show through text glyphs.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">182</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">text-white</td>
+                                    <td class="py-3 px-4">Sets text font size or color tone ('text-white').</td>
+                                    <td class="py-3 px-4">Establishes readable typographic hierarchy and contrast.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">183</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">text-xl</td>
+                                    <td class="py-3 px-4">Sets text font size or color tone ('text-xl').</td>
+                                    <td class="py-3 px-4">Establishes readable typographic hierarchy and contrast.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">184</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">text-xs</td>
+                                    <td class="py-3 px-4">Sets text font size or color tone ('text-xs').</td>
+                                    <td class="py-3 px-4">Establishes readable typographic hierarchy and contrast.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">185</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">to-amber-500</td>
+                                    <td class="py-3 px-4">Defines gradient color stop point ('to-amber-500').</td>
+                                    <td class="py-3 px-4">Specifies color tones for multi-stop background and text gradients.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">186</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">to-indigo-500/20</td>
+                                    <td class="py-3 px-4">Defines gradient color stop point ('to-indigo-500/20').</td>
+                                    <td class="py-3 px-4">Specifies color tones for multi-stop background and text gradients.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">187</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">to-pink-400</td>
+                                    <td class="py-3 px-4">Defines gradient color stop point ('to-pink-400').</td>
+                                    <td class="py-3 px-4">Specifies color tones for multi-stop background and text gradients.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">188</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">to-pink-500</td>
+                                    <td class="py-3 px-4">Defines gradient color stop point ('to-pink-500').</td>
+                                    <td class="py-3 px-4">Specifies color tones for multi-stop background and text gradients.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">189</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">to-pink-600</td>
+                                    <td class="py-3 px-4">Defines gradient color stop point ('to-pink-600').</td>
+                                    <td class="py-3 px-4">Specifies color tones for multi-stop background and text gradients.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">190</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">to-purple-500/20</td>
+                                    <td class="py-3 px-4">Defines gradient color stop point ('to-purple-500/20').</td>
+                                    <td class="py-3 px-4">Specifies color tones for multi-stop background and text gradients.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">191</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">to-purple-600</td>
+                                    <td class="py-3 px-4">Defines gradient color stop point ('to-purple-600').</td>
+                                    <td class="py-3 px-4">Specifies color tones for multi-stop background and text gradients.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">192</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">to-purple-600/30</td>
+                                    <td class="py-3 px-4">Defines gradient color stop point ('to-purple-600/30').</td>
+                                    <td class="py-3 px-4">Specifies color tones for multi-stop background and text gradients.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">193</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">to-slate-950</td>
+                                    <td class="py-3 px-4">Defines gradient color stop point ('to-slate-950').</td>
+                                    <td class="py-3 px-4">Specifies color tones for multi-stop background and text gradients.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">194</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">top-0</td>
+                                    <td class="py-3 px-4">Controls offset coordinates or z-index stacking ('top-0').</td>
+                                    <td class="py-3 px-4">Positions floating badges and ensures sticky headers stay on top.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">195</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">top-2</td>
+                                    <td class="py-3 px-4">Controls offset coordinates or z-index stacking ('top-2').</td>
+                                    <td class="py-3 px-4">Positions floating badges and ensures sticky headers stay on top.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">196</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">tracking-tight</td>
+                                    <td class="py-3 px-4">Controls letter spacing / kerning ('tracking-tight').</td>
+                                    <td class="py-3 px-4">Refines typography legibility for uppercase titles and badges.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">197</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">tracking-wider</td>
+                                    <td class="py-3 px-4">Controls letter spacing / kerning ('tracking-wider').</td>
+                                    <td class="py-3 px-4">Refines typography legibility for uppercase titles and badges.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">198</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">tracking-widest</td>
+                                    <td class="py-3 px-4">Controls letter spacing / kerning ('tracking-widest').</td>
+                                    <td class="py-3 px-4">Refines typography legibility for uppercase titles and badges.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">199</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">transition-all</td>
+                                    <td class="py-3 px-4">Controls CSS transition properties and timing ('transition-all').</td>
+                                    <td class="py-3 px-4">Ensures smooth state changes when user hovers over controls.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">200</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">transition-transform</td>
+                                    <td class="py-3 px-4">Controls CSS transition properties and timing ('transition-transform').</td>
+                                    <td class="py-3 px-4">Ensures smooth state changes when user hovers over controls.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">201</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">uppercase</td>
+                                    <td class="py-3 px-4">Applies text-transform rule 'uppercase'.</td>
+                                    <td class="py-3 px-4">Formats badge labels and category headers cleanly.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">202</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">via-indigo-950/40</td>
+                                    <td class="py-3 px-4">Defines gradient color stop point ('via-indigo-950/40').</td>
+                                    <td class="py-3 px-4">Specifies color tones for multi-stop background and text gradients.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">203</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">via-pink-500</td>
+                                    <td class="py-3 px-4">Defines gradient color stop point ('via-pink-500').</td>
+                                    <td class="py-3 px-4">Specifies color tones for multi-stop background and text gradients.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">204</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">via-purple-300</td>
+                                    <td class="py-3 px-4">Defines gradient color stop point ('via-purple-300').</td>
+                                    <td class="py-3 px-4">Specifies color tones for multi-stop background and text gradients.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">205</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">via-purple-500</td>
+                                    <td class="py-3 px-4">Defines gradient color stop point ('via-purple-500').</td>
+                                    <td class="py-3 px-4">Specifies color tones for multi-stop background and text gradients.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">206</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">via-purple-500/20</td>
+                                    <td class="py-3 px-4">Defines gradient color stop point ('via-purple-500/20').</td>
+                                    <td class="py-3 px-4">Specifies color tones for multi-stop background and text gradients.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">207</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">via-purple-600</td>
+                                    <td class="py-3 px-4">Defines gradient color stop point ('via-purple-600').</td>
+                                    <td class="py-3 px-4">Specifies color tones for multi-stop background and text gradients.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">208</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">w-11</td>
+                                    <td class="py-3 px-4">Sets container width constraint 'w-11'.</td>
+                                    <td class="py-3 px-4">Maintains element sizing bounds across screen resolutions.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">209</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">w-4</td>
+                                    <td class="py-3 px-4">Sets container width constraint 'w-4'.</td>
+                                    <td class="py-3 px-4">Maintains element sizing bounds across screen resolutions.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">210</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">w-5</td>
+                                    <td class="py-3 px-4">Sets container width constraint 'w-5'.</td>
+                                    <td class="py-3 px-4">Maintains element sizing bounds across screen resolutions.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">211</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">w-6</td>
+                                    <td class="py-3 px-4">Sets container width constraint 'w-6'.</td>
+                                    <td class="py-3 px-4">Maintains element sizing bounds across screen resolutions.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">212</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">w-9</td>
+                                    <td class="py-3 px-4">Sets container width constraint 'w-9'.</td>
+                                    <td class="py-3 px-4">Maintains element sizing bounds across screen resolutions.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">213</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">w-full</td>
+                                    <td class="py-3 px-4">Sets container width constraint 'w-full'.</td>
+                                    <td class="py-3 px-4">Maintains element sizing bounds across screen resolutions.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">214</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">z-10</td>
+                                    <td class="py-3 px-4">Controls offset coordinates or z-index stacking ('z-10').</td>
+                                    <td class="py-3 px-4">Positions floating badges and ensures sticky headers stay on top.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/50 transition-colors">
+                                    <td class="py-3 px-4 text-center font-bold text-slate-500">215</td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-indigo-300">z-50</td>
+                                    <td class="py-3 px-4">Controls offset coordinates or z-index stacking ('z-50').</td>
+                                    <td class="py-3 px-4">Positions floating badges and ensures sticky headers stay on top.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- COMMON FOOTER -->
+    <footer class="bg-gradient-to-b from-slate-950 via-slate-900 to-indigo-950 border-t border-indigo-500/20 text-slate-400">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-12 space-y-12">
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8">
+                
+                <!-- Brand Info Column -->
+                <div class="lg:col-span-2 space-y-4">
+                    <a href="index.html" class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 via-purple-600 to-pink-500 p-0.5 shadow-md shadow-purple-500/30">
+                            <div class="w-full h-full bg-slate-950 rounded-[10px] flex items-center justify-center">
+                                <svg class="w-5 h-5 text-pink-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path>
+                                </svg>
+                            </div>
+                        </div>
+                        <span class="text-xl font-extrabold bg-gradient-to-r from-indigo-300 via-purple-300 to-pink-400 bg-clip-text text-transparent">ResponsiveUI</span>
+                    </a>
+                    <p class="text-sm text-slate-400 max-w-sm leading-relaxed">
+                        Educational web application for students mastering responsive user interfaces, layout components, spacing rules, and mobile-first design.
+                    </p>
+                    <div class="pt-2 flex items-center gap-3">
+                        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-gradient-to-r from-indigo-500/20 to-purple-500/20 text-indigo-300 border border-indigo-500/30">Tailwind CSS CDN</span>
+                        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-gradient-to-r from-pink-500/20 to-purple-500/20 text-pink-300 border border-pink-500/30">Gradient Design</span>
+                    </div>
+                </div>
+
+                <!-- Navigation Links Column -->
+                <div class="space-y-3">
+                    <h4 class="text-sm font-bold text-white uppercase tracking-wider">Quick Links</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="index.html" class="hover:text-pink-300 transition-colors">Home Page</a></li>
+                        <li><a href="features.html" class="hover:text-pink-300 transition-colors">Layout Features</a></li>
+                        <li><a href="about-us.html" class="hover:text-pink-300 transition-colors">About & Team</a></li>
+                        <li><a href="contact-us.html" class="hover:text-pink-300 transition-colors">Contact Form</a></li>
+                    </ul>
+                </div>
+
+                <!-- Modules Column -->
+                <div class="space-y-3">
+                    <h4 class="text-sm font-bold text-white uppercase tracking-wider">Learning Modules</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="features.html#module1" class="hover:text-purple-300 transition-colors">1. Layout Components</a></li>
+                        <li><a href="features.html#module2" class="hover:text-purple-300 transition-colors">2. Alignment & Spacing</a></li>
+                        <li><a href="features.html#module3" class="hover:text-purple-300 transition-colors">3. Mobile-Friendly Design</a></li>
+                        <li><a href="contact-us.html#class-reference" class="hover:text-purple-300 transition-colors">Class Reference Table</a></li>
+                    </ul>
+                </div>
+
+                <!-- Newsletter Column -->
+                <div class="space-y-3">
+                    <h4 class="text-sm font-bold text-white uppercase tracking-wider">Student Updates</h4>
+                    <p class="text-xs text-slate-400">Subscribe for Lecture 12 notes & CSS cheatsheets.</p>
+                    <form onsubmit="event.preventDefault(); alert('Thank you for subscribing to Lecture 12 updates!');" class="space-y-2">
+                        <input type="email" required placeholder="Student Email..." class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-pink-500 focus:ring-1 focus:ring-pink-500">
+                        <button type="submit" class="w-full py-2 rounded-lg text-xs font-bold text-white bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 hover:from-indigo-500 hover:to-pink-500 shadow-md transition-all">
+                            Subscribe
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+
+            <!-- Bottom Copyright & Socials -->
+            <div class="pt-8 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+                <p>&copy; 2026 Student Web Development Masterclass (Lecture 12). All Rights Reserved.</p>
+                <div class="flex items-center gap-4 text-slate-400">
+                    <a href="index.html" class="hover:text-pink-400">Privacy Policy</a>
+                    <span>&bull;</span>
+                    <a href="index.html" class="hover:text-pink-400">Terms of Learning</a>
+                    <span>&bull;</span>
+                    <a href="contact-us.html" class="hover:text-pink-400">Support</a>
+                </div>
+            </div>
+
+        </div>
+    </footer>
+
+    <!-- JavaScript for Mobile Menu Toggle -->
+    <script>
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        const iconBars = document.getElementById('menu-icon-bars');
+        const iconCross = document.getElementById('menu-icon-cross');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+            iconBars.classList.toggle('hidden');
+            iconCross.classList.toggle('hidden');
+        });
+    </script>
+
+</body>
+</html>

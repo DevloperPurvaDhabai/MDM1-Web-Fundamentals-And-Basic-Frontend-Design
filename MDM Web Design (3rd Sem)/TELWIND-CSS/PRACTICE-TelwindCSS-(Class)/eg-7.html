@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Tailwind CSS Grid Layout Demo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100 p-6">
+
+    <!-- Heading -->
+    <h1 class="text-3xl font-bold text-center mb-6">
+        Tailwind CSS Grid Layout Demo
+    </h1>
+
+    <!-- ===================== -->
+    <!-- Grid Layout Example   -->
+    <!-- ===================== -->
+
+    <div class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 auto-rows-[100px]"> <!--hear we can change grid-cols-2 means responsive krte vkt kitne bhi chota kiya to 2 columns main bataga, md:grid-cols-3 means modrate size pr jainge to 3 columns main batega , lg:grid-cols-4 means large size pr jane pr 4 columns main batega output-->
+
+        <div class="bg-blue-500 text-white p-6 text-center rounded md:col-span-4">
+            Column Span 2
+        </div>
+
+        <div class="bg-green-500 text-white p-6 text-center rounded col-span-2">
+            Item 2
+        </div>
+
+        <div class="bg-red-500 text-white p-6 text-center rounded md:col-span-2">
+            Row Span 2
+        </div>
+
+        <div class="bg-yellow-400 p-6 text-center rounded">
+            Item 4
+        </div>
+
+        <div class="bg-purple-500 text-white p-6 text-center rounded">
+            Item 5
+        </div>
+
+        <div class="bg-pink-500 text-white p-6 text-center rounded">
+            Item 6
+        </div>
+
+        <div class="bg-indigo-500 text-white p-6 text-center rounded">
+            Item 7
+        </div>
+        
+        <div class="bg-cyan-900 text-white p-6 text-center rounded row-span-2 col-span-2">
+            Item 8
+        </div>
+
+    </div>
+
+    <!-- ===================== -->
+    <!-- Class Explanation     -->
+    <!-- ===================== -->
+
+    <h2 class="text-2xl font-bold mt-10 mb-4">
+        Tailwind CSS Classes Used
+    </h2>
+
+    <table class="w-full border border-black border-collapse bg-white">
+
+        <thead class="bg-blue-200">
+            <tr>
+                <th class="border border-black p-2">Class</th>
+                <th class="border border-black p-2">Purpose</th>
+                <th class="border border-black p-2">Explanation</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            <tr>
+                <td class="border border-black p-2">grid</td>
+                <td class="border border-black p-2">Grid Container</td>
+                <td class="border border-black p-2">
+                    Converts the div into a CSS Grid container.
+                </td>
+            </tr>
+
+            <tr>
+                <td class="border border-black p-2">grid-cols-1</td>
+                <td class="border border-black p-2">Columns</td>
+                <td class="border border-black p-2">
+                    Displays one column on extra-small screens.
+                </td>
+            </tr>
+
+            <tr>
+                <td class="border border-black p-2">sm:grid-cols-2</td>
+                <td class="border border-black p-2">Responsive Grid</td>
+                <td class="border border-black p-2">
+                    Displays two columns on screens ≥ 640px.
+                </td>
+            </tr>
+
+            <tr>
+                <td class="border border-black p-2">md:grid-cols-3</td>
+                <td class="border border-black p-2">Responsive Grid</td>
+                <td class="border border-black p-2">
+                    Displays three columns on screens ≥ 768px.
+                </td>
+            </tr>
+
+            <tr>
+                <td class="border border-black p-2">lg:grid-cols-4</td>
+                <td class="border border-black p-2">Responsive Grid</td>
+                <td class="border border-black p-2">
+                    Displays four columns on screens ≥ 1024px.
+                </td>
+            </tr>
+
+            <tr>
+                <td class="border border-black p-2">gap-4</td>
+                <td class="border border-black p-2">Gap</td>
+                <td class="border border-black p-2">
+                    Adds equal spacing between rows and columns.
+                </td>
+            </tr>
+
+            <tr>
+                <td class="border border-black p-2">md:col-span-2</td>
+                <td class="border border-black p-2">Column Span</td>
+                <td class="border border-black p-2">
+                    Makes the first item occupy two columns on medium and larger screens.
+                </td>
+            </tr>
+
+            <tr>
+                <td class="border border-black p-2">md:row-span-2</td>
+                <td class="border border-black p-2">Row Span</td>
+                <td class="border border-black p-2">
+                    Makes the third item occupy two rows on medium and larger screens.
+                </td>
+            </tr>
+
+            <tr>
+                <td class="border border-black p-2">bg-blue-500</td>
+                <td class="border border-black p-2">Background</td>
+                <td class="border border-black p-2">
+                    Sets blue background color.
+                </td>
+            </tr>
+
+            <tr>
+                <td class="border border-black p-2">text-white</td>
+                <td class="border border-black p-2">Text Color</td>
+                <td class="border border-black p-2">
+                    Changes the text color to white.
+                </td>
+            </tr>
+
+            <tr>
+                <td class="border border-black p-2">p-6</td>
+                <td class="border border-black p-2">Padding</td>
+                <td class="border border-black p-2">
+                    Adds 24px padding inside the element.
+                </td>
+            </tr>
+
+            <tr>
+                <td class="border border-black p-2">rounded</td>
+                <td class="border border-black p-2">Rounded Corners</td>
+                <td class="border border-black p-2">
+                    Gives rounded corners to the grid item.
+                </td>
+            </tr>
+
+            <tr>
+                <td class="border border-black p-2">text-center</td>
+                <td class="border border-black p-2">Alignment</td>
+                <td class="border border-black p-2">
+                    Centers the text horizontally.
+                </td>
+            </tr>
+
+        </tbody>
+
+    </table>
+
+</body>
+</html>
