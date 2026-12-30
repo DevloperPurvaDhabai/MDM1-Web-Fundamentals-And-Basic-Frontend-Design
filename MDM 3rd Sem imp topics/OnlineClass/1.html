@@ -1,0 +1,19 @@
+<html>
+    <head>
+        <title>MDM</title>
+    </head>
+    <body>
+        <h1 id="text">This is a Toggle Example</h1>
+        <button onclick="toggleText()">Toggle Text</button>
+        <script>
+            function toggleText() {
+                const tData = document.getElementById('text');
+                if (tData.style.display === 'none') {
+                    tData.style.display = 'block';
+                } else {
+                    tData.style.display = 'none';
+                }
+            }
+        </script>
+    </body>
+</html>
