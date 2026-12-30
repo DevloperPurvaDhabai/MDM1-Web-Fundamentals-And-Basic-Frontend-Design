@@ -1,0 +1,16 @@
+<html>
+    <head>
+        <title>Example</title>
+    </head>
+    <body>
+        <form>
+            <fieldset>
+                <legend>My Form</legend>
+                <label>Enter Name:</label>
+                <input type="text" placeholder="name">
+                <label>Female</label>
+                <input type="radio" name="gender">
+            </fieldset>
+        </form>
+    </body>
+</html>
