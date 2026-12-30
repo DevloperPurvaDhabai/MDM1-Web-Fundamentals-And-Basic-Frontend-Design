@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arrays</title>
+</head>
+<body>
+    <script>
+        let fruits = ["Apple", "Mango", "Dragon", "Tomato",10,20];
+        
+
+        //Option 1: Print using Loop & length
+        for(let i=0;i<fruits.length;i++)
+    {
+        document.write(fruits[i]+"<br>");
+    }
+    
+    document.write("<br><br>");
+
+    //Option 2: Print using Loop & Object
+    for(let fruit_obj of fruits){
+        document.write(fruit_obj+"<br>");
+        document.write(fruits[4] + fruits[5]);
+    }
+
+    </script>
+</body>
+</html>

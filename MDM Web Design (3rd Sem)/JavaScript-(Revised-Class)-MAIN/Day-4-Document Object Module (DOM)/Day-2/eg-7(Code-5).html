@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h1 id="message">😊 I am Happy!</h1>
+
+<button onclick="changeMood()">
+    Change My Mood
+</button>
+
+<script>
+
+function changeMood() {
+
+    let moods = [
+        "😎 I am Cool!",
+        "😡 I am Angry!",
+        "😂 I am Laughing!",
+        "😭 I am Crying!",
+        "🥱 I am Sleepy!",
+        "🤯 My Brain is Gone!",
+        "👻 I am a Ghost!"
+    ];
+
+    let random = Math.floor(Math.random() * moods.length);
+
+    document.getElementById("message").innerHTML = moods[random];
+
+    document.body.style.backgroundColor =
+        "hsl(" + Math.random() * 360 + ", 70%, 80%)";
+}
+
+</script>
+
+</body>
+</html>

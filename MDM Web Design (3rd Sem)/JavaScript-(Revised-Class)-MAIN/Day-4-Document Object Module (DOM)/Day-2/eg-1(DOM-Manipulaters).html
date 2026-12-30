@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <title>JavaScript DOM Demo</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container mt-5">
+        <h1 id="heading">Welcome to World of JavaScript</h1>
+        <p id="message"> This is a paragraph. </p>
+        <div id="container" class="mt-4"></div>
+        <hr>
+        <!-- Buttons -->
+        <!-- यहाँ onclick में फ़ंक्शन का नाम बदल दिया है -->
+        <button class="btn btn-primary" onclick="createNewElement()"> 
+            Create Element 
+        </button>
+        <button class="btn btn-success" onclick="changeText()"> Change Text </button>
+        <button class="btn btn-warning" onclick="changeStyle()"> Change Style </button>
+        <button class="btn btn-danger" onclick="removeElement()"> Remove Element </button>
+        <button class="btn btn-info" onclick="changeHTML()"> Change HTML </button>
+        <button class="btn btn-dark" onclick="changeAttribute()"> Change Attribute </button>
+    </div>
+
+    <script>
+    // CREATE ELEMENT (फ़ंक्शन का नाम बदल दिया और fontfamily का F बड़ा कर दिया)
+    function createNewElement() {
+        let el = document.createElement("h2");
+        el.innerText = "This is a H2 Heading";
+        el.style.color = "red";
+        el.style.fontSize = "50px";
+        el.style.fontFamily = "Times New Roman"; 
+        el.style.textDecoration = "underline";
+        document.getElementById("container").appendChild(el);
+    }
+
+    // CHANGE TEXT
+    function changeText() {
+        let el = document.getElementById("heading");
+        el.innerText = "JavaScript Changed This Heading!";
+    }
+
+    // CHANGE STYLE
+    function changeStyle() {
+        let el = document.getElementById("heading");
+        el.style.color = "blue";
+        el.style.fontSize = "50px";
+        el.style.backgroundColor = "yellow";
+        el.style.padding = "20px";
+    }
+
+    // REMOVE ELEMENT
+    function removeElement() {
+        let el = document.getElementById("message");
+        if(el) { el.remove(); }
+    }
+
+    // CHANGE HTML
+    function changeHTML() {
+        let el = document.getElementById("container");
+        el.innerHTML = "<h2>Hello Students!</h2>" + "<p>JavaScript can change HTML.</p>";
+    }
+
+    // CHANGE ATTRIBUTE
+    function changeAttribute() {
+        let el = document.getElementById("heading");
+        el.setAttribute("class", "text-danger");
+    }
+    </script>
+</body>
+</html>

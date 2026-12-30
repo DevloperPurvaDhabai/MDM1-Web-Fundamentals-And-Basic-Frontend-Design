@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="purva">JavaScript Overview</title>
+</head>
+<body>
+    <input type="text" id="palak" placeholder="Enter any text"><br><br>
+    <button onclick="setTitle()">Set Page Title</button>
+
+    <script>
+       function setTitle(){
+         let data = document.getElementById("palak").value;
+         
+         document.getElementById("purva").innerHTML = data;
+       }
+    </script>
+</body>
+</html>

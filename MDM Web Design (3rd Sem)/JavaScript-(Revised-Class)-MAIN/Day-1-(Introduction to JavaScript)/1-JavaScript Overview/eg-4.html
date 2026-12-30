@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JavaScript Overview</title>
+  </head>
+  <body>
+    <h1 id="abc">SB Jain</h1>
+    <h1 id="xyz"></h1>
+
+    <script>
+      let data = document.getElementById("abc").innerHTML;
+      document.getElementById("xyz").innerHTML = data + "is Best <br>" ; //1
+      document.getElementById("xyz").innerHTML = data + "is Best <br>" ; //2
+      //if we directly write = without using += then text SB Jain is owerwritw 
+      document.getElementById("xyz").innerHTML += data + "is Best <br>"; //3
+      document.getElementById("xyz").innerHTML += data + "is Best"; //4
+    </script>
+  </body>
+</html>

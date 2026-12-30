@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h2>😲 Disappearing Button</h2>
+
+<button id="magicButton" onclick="disappear()">
+    Click Me
+</button>
+
+<br><br>
+
+<button onclick="appear()">
+    Bring It Back
+</button>
+
+<script>
+
+function disappear() {
+
+    document.getElementById("magicButton").style.display = "none";
+
+}
+
+function appear() {
+
+    document.getElementById("magicButton").style.display = "block";
+
+}
+
+</script>
+
+</body>
+</html>

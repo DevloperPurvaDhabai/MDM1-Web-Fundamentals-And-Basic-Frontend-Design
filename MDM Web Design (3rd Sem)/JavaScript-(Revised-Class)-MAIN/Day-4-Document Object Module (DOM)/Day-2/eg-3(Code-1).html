@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Move Button</title>
+
+    <style>
+        #btn {
+            position: absolute;
+            left: 200px;
+            top: 150px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Try to click the button 😄</h2>
+
+    <button id="btn" onmouseover="moveButton()">
+        Click Me
+    </button>
+
+    <script>
+        function moveButton() {
+
+            let button = document.getElementById("btn");
+
+            let x = Math.random() * 500;
+            let y = Math.random() * 300;
+
+            button.style.left = x + "px";
+            button.style.top = y + "px";
+        }
+    </script>
+
+</body>
+</html>

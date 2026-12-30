@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Input and Output</title>
+</head>
+<body>
+    <label>Enter first number:</label><br>
+    <input type="number" id="num1" placeholder="Enter any number">
+    <br><br>
+    <label>Enter second number:</label><br>
+    <input type="number" id="num2" placeholder="Enter any number">
+    <br>
+    <h2 id="result"></h2>
+    <br>
+    <button onclick="MakeSum()" id="add">Perform Addition</button>
+
+    <script>
+        function MakeSum(){
+            let x = document.getElementById("num1").value;
+             let y =document.getElementById("num2").value;
+             let r = x + y;
+           document.getElementById("result").innerHTML = r;
+        }
+    </script>
+</body>
+</html>

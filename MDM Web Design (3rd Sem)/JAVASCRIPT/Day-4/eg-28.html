@@ -1,0 +1,28 @@
+<html>
+  <head>
+    <title>Javascript Conditional, Loops & Functions</title>
+  </head>
+  <body>
+    <h1>NUMBER OPERATION</h1>
+    <h2 style="color: green" id="output"></h2>
+    
+    
+    <label>Enter Any Number: </label>
+    <input type="password" placeholder="Enter Any Number" id="num" required />
+    <br /><br />
+    <button onclick="even_odd()">Check</button>
+    
+    <script>
+      function even_odd() {
+        let n = document.getElementById("num").value; //(num) direct bhi likha yeha pr bina double courts ke to bhi chalaga
+        n = Number(n);
+        if (n % 2 == 0) {
+             // h2 document main hai is liyea pahle document likhege fir element fir id ko call krege
+          document.getElementById("output").innerHTML = n + " is Even!";
+        } else {
+          document.getElementById("output").innerHTML = n + " is Odd!";
+        }
+      }
+    </script>
+  </body>
+</html>

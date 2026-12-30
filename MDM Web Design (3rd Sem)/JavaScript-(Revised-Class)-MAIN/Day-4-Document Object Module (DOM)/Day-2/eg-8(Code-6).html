@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h2>Do you like JavaScript? 😄</h2>
+
+<button onclick="yes()">YES ❤️</button>
+
+<button id="noButton" onmouseover="changeNo()">
+    NO ❌
+</button>
+
+<h2 id="answer"></h2>
+
+<script>
+
+function changeNo() {
+
+    let button = document.getElementById("noButton");
+
+    let messages = [
+        "Are you sure? 😢",
+        "Think again! 🤔",
+        "Really? 😭",
+        "Please say YES! 🥺",
+        "NO is not allowed! 😂",
+        "Try again! 😈"
+    ];
+
+    let random = Math.floor(Math.random() * messages.length);
+
+    button.innerHTML = messages[random];
+}
+
+function yes() {
+
+    document.getElementById("answer").innerHTML =
+        "I knew you would say YES! 😎🎉";
+
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h2>Can You Click Me? 😈</h2>
+
+<button id="btn" onmouseover="runAway()">Click Me</button>
+
+<script>
+function runAway() {
+    let btn = document.getElementById("btn");
+
+    let x = Math.random() * 500;
+    let y = Math.random() * 300;
+
+    btn.style.position = "absolute";
+    btn.style.left = x + "px";
+    btn.style.top = y + "px";
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,21 @@
+<html>
+  <head>
+    <title>DOM</title>
+  </head>
+  <body>
+    <h1 class="rounded">Welcome to SB Jain</h1>
+    <p id="heading" class="rounded">This is heading</p>
+    <button ondblclick="sbj()">Click</button>
+
+    <script>
+      function sbj() {
+        
+        document.querySelector(".rounded").innerHTML = "Best College";
+        let data = document.querySelector("#heading").innerText = "You are Best";
+
+        document.querySelector("#header").innerText = "<u>" +data+"</u>";
+
+      } 
+    </script>
+  </body>
+</html>
