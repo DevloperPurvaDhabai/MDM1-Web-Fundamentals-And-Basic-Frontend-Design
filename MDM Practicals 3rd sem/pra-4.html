@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Showcase</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 font-sans text-gray-900 antialiased">
+
+  <!-- Header -->
+  <header class="bg-white shadow-sm sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+      <span class="text-xl font-bold tracking-tight text-indigo-600">AURA_STUDIO</span>
+      <nav class="hidden md:flex space-x-8 text-sm font-medium text-gray-600">
+        <a href="#" class="hover:text-indigo-600 transition">New Arrivals</a>
+        <a href="#" class="hover:text-indigo-600 transition">Collection</a>
+        <a href="#" class="hover:text-indigo-600 transition">About</a>
+      </nav>
+      <button class="bg-indigo-600 text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-indigo-700 transition">
+        Shop Now
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="max-w-7xl mx-auto px-4 pt-12 pb-6 text-center">
+    <span class="text-xs font-bold uppercase tracking-widest text-indigo-600 bg-indigo-50 px-3 py-1 rounded-full">
+      Drop 01 / 2026
+    </span>
+    <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight mt-3 mb-4">
+      The Minimalist Series
+    </h1>
+    <p class="text-gray-500 max-w-xl mx-auto text-sm md:text-base leading-relaxed">
+      Engineered for daily utility. Designed for absolute simplicity. Explore our newest responsive ecosystem of premium everyday carry essentials.
+    </p>
+  </section>
+
+  <!-- Product Showcase Grid / Flex Container -->
+  <main class="max-w-7xl mx-auto px-4 py-8">
+    <!-- Responsive layout shifting from a stacked column to a multi-column flex container -->
+    <div class="flex flex-col md:flex-row md:flex-wrap lg:flex-nowrap gap-6 justify-center">
+
+      <!-- Product Card 1 -->
+      <div class="flex flex-col bg-white rounded-2xl shadow-sm hover:shadow-md transition border border-gray-100 overflow-hidden w-full md:w-[48%] lg:w-1/4">
+        <!-- Image Box -->
+        <div class="bg-gray-100 h-64 w-full flex items-center justify-center relative group overflow-hidden">
+          <span class="absolute top-3 left-3 bg-black text-white text-xs font-semibold px-2.5 py-1 rounded-md">New</span>
+          <div class="w-32 h-32 bg-gray-300 rounded-lg group-hover:scale-105 transition duration-300"></div>
+        </div>
+        <!-- Content Box -->
+        <div class="p-5 flex-1 flex flex-col justify-between">
+          <div>
+            <div class="flex justify-between items-start mb-1">
+              <h3 class="font-bold text-gray-900 text-lg">Modular Backpack</h3>
+              <span class="font-bold text-indigo-600">$145</span>
+            </div>
+            <p class="text-gray-500 text-xs mb-4">Waterproof 20L expandable daily pack.</p>
+          </div>
+          <button class="w-full bg-gray-900 hover:bg-indigo-600 text-white text-sm font-medium py-2.5 px-4 rounded-xl transition">
+            Add to Cart
+          </button>
+        </div>
+      </div>
+
+      <!-- Product Card 2 -->
+      <div class="flex flex-col bg-white rounded-2xl shadow-sm hover:shadow-md transition border border-gray-100 overflow-hidden w-full md:w-[48%] lg:w-1/4">
+        <div class="bg-gray-100 h-64 w-full flex items-center justify-center relative group overflow-hidden">
+          <div class="w-32 h-32 bg-gray-400 rounded-lg group-hover:scale-105 transition duration-300"></div>
+        </div>
+        <div class="p-5 flex-1 flex flex-col justify-between">
+          <div>
+            <div class="flex justify-between items-start mb-1">
+              <h3 class="font-bold text-gray-900 text-lg">Sleek Tech Organizer</h3>
+              <span class="font-bold text-indigo-600">$48</span>
+            </div>
+            <p class="text-gray-500 text-xs mb-4">Origami-style internal pockets for cables.</p>
+          </div>
+          <button class="w-full bg-gray-900 hover:bg-indigo-600 text-white text-sm font-medium py-2.5 px-4 rounded-xl transition">
+            Add to Cart
+          </button>
+        </div>
+      </div>
+
+      <!-- Product Card 3 -->
+      <div class="flex flex-col bg-white rounded-2xl shadow-sm hover:shadow-md transition border border-gray-100 overflow-hidden w-full md:w-[48%] lg:w-1/4">
+        <div class="bg-gray-100 h-64 w-full flex items-center justify-center relative group overflow-hidden">
+          <span class="absolute top-3 left-3 bg-amber-500 text-white text-xs font-semibold px-2.5 py-1 rounded-md">Popular</span>
+          <div class="w-32 h-32 bg-gray-300 rounded-lg group-hover:scale-105 transition duration-300"></div>
+        </div>
+        <div class="p-5 flex-1 flex flex-col justify-between">
+          <div>
+            <div class="flex justify-between items-start mb-1">
+              <h3 class="font-bold text-gray-900 text-lg">Matte Water Flask</h3>
+              <span class="font-bold text-indigo-600">$36</span>
+            </div>
+            <p class="text-gray-500 text-xs mb-4">Vacuum insulated 24hr cold stainless steel.</p>
+          </div>
+          <button class="w-full bg-gray-900 hover:bg-indigo-600 text-white text-sm font-medium py-2.5 px-4 rounded-xl transition">
+            Add to Cart
+          </button>
+        </div>
+      </div>
+
+      <!-- Product Card 4 -->
+      <div class="flex flex-col bg-white rounded-2xl shadow-sm hover:shadow-md transition border border-gray-100 overflow-hidden w-full md:w-[48%] lg:w-1/4">
+        <div class="bg-gray-100 h-64 w-full flex items-center justify-center relative group overflow-hidden">
+          <div class="w-32 h-32 bg-gray-400 rounded-lg group-hover:scale-105 transition duration-300"></div>
+        </div>
+        <div class="p-5 flex-1 flex flex-col justify-between">
+          <div>
+            <div class="flex justify-between items-start mb-1">
+              <h3 class="font-bold text-gray-900 text-lg">Minimalist Wallet</h3>
+              <span class="font-bold text-indigo-600">$55</span>
+            </div>
+            <p class="text-gray-500 text-xs mb-4">RFID-blocking aircraft grade aluminum.</p>
+          </div>
+          <button class="w-full bg-gray-900 hover:bg-indigo-600 text-white text-sm font-medium py-2.5 px-4 rounded-xl transition">
+            Add to Cart
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-gray-100 mt-20">
+    <div class="max-w-7xl mx-auto px-4 py-6 text-center text-xs text-gray-400">
+      &copy; 2026 AURA_STUDIO. All rights reserved.
+    </div>
+  </footer>
+
+</body>
+</html>

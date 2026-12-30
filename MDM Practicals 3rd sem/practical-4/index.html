@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NovaStore | New Collection Launch</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col selection:bg-indigo-500 selection:text-white">
+
+    <!-- Navigation Header -->
+    <header class="bg-white/80 backdrop-blur-md sticky top-0 z-30 border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-indigo-500 via-purple-500 to-pink-500 flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
+                    <i class="fa-solid fa-bag-shopping text-xl"></i>
+                </div>
+                <div>
+                    <span class="font-extrabold text-2xl tracking-tight bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 bg-clip-text text-transparent">
+                        PurvaDhabai
+                    </span>
+                    <span class="block text-[10px] font-bold uppercase tracking-widest text-slate-500">New Collection 2026</span>
+                </div>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-8 font-semibold text-sm text-slate-600">
+                <a href="#home" class="hover:text-indigo-600 transition-colors">Home</a>
+                <a href="#showcase" class="hover:text-indigo-600 transition-colors">Products</a>
+                <a href="#about" class="hover:text-indigo-600 transition-colors">About</a>
+                <a href="#contact" class="hover:text-indigo-600 transition-colors">Contact</a>
+            </nav>
+
+            <a href="#showcase" class="px-6 py-2.5 rounded-full bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 hover:opacity-90 text-white font-bold text-sm shadow-lg hover:shadow-xl transition-all">
+                Shop Now
+            </a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative py-20 lg:py-28 bg-gradient-to-br from-indigo-500/10 via-purple-500/10 to-pink-500/10 overflow-hidden">
+        <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-gradient-to-br from-indigo-300/30 to-purple-400/20 blur-3xl"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+            <span class="inline-block px-4 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-200 text-indigo-700 text-xs font-bold uppercase tracking-wider mb-4">
+                ✨ Launching Today
+            </span>
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight leading-tight max-w-4xl mx-auto">
+                Discover Our <span class="bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 bg-clip-text text-transparent">New Collection</span>
+            </h1>
+            <p class="mt-4 text-slate-600 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
+                Premium quality products designed for your lifestyle. Seamless experience on mobile, tablet & desktop.
+            </p>
+        </div>
+    </section>
+
+    <!-- PRODUCT SHOWCASE SECTION - 9 CARDS -->
+    <section id="showcase" class="py-16 lg:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+            <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight">Featured Products</h2>
+            <div class="mt-3 w-24 h-1.5 bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 mx-auto rounded-full"></div>
+        </div>
+
+        <!-- FLEXBOX CONTAINER -->
+        <div class="flex flex-wrap -mx-4">
+
+            <!-- CARD 1 -->
+            <div class="w-full sm:w-1/2 lg:w-1/3 px-4 mb-8">
+                <div class="bg-white rounded-3xl overflow-hidden border border-slate-200 shadow-md hover:shadow-2xl transition-all duration-300 hover:-translate-y-1.5 flex-col h-full group">
+                    <div class="relative h-60 w-full overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=870" alt="Running Shoes" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <span class="absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-bold text-white bg-gradient-to-r from-indigo-500 to-purple-500">New</span>
+                        <span class="absolute bottom-4 right-4 px-3 py-1.5 rounded-xl text-sm font-extrabold text-white bg-slate-900/80">₹2,499</span>
+                    </div>
+                    <div class="p-6 flex-col flex-grow">
+                        <h3 class="text-xl font-bold text-slate-900 group-hover:text-indigo-600">Ultra Boost Running Shoes</h3>
+                        <p class="mt-2 text-slate-600 text-xs leading-relaxed flex-grow">Lightweight mesh, cushioned sole for daily runs.</p>
+                        <button class="mt-4 w-full py-3 rounded-2xl bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 text-white font-bold text-sm"><i class="fa-solid fa-cart-shopping"></i> Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CARD 2 -->
+            <div class="w-full sm:w-1/2 lg:w-1/3 px-4 mb-8">
+                <div class="bg-white rounded-3xl overflow-hidden border-slate-200 shadow-md hover:shadow-2xl transition-all duration-300 hover:-translate-y-1.5 flex-col h-full group">
+                    <div class="relative h-60 w-full overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?q=80&w=799" alt="Smart Watch" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <span class="absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-bold text-white bg-gradient-to-r from-purple-500 to-pink-500">Best Seller</span>
+                        <span class="absolute bottom-4 right-4 px-3 py-1.5 rounded-xl text-sm font-extrabold text-white bg-slate-900/80">₹5,999</span>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="text-xl font-bold text-slate-900 group-hover:text-indigo-600">Nova Smart Watch Pro</h3>
+                        <p class="mt-2 text-slate-600 text-xs leading-relaxed flex-grow">AMOLED display, GPS, 10-day battery life.</p>
+                        <button class="mt-4 w-full py-3 rounded-2xl bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 text-white font-bold text-sm"><i class="fa-solid fa-cart-shopping"></i> Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CARD 3 -->
+            <div class="w-full sm:w-1/2 lg:w-1/3 px-4 mb-8">
+                <div class="bg-white rounded-3xl overflow-hidden border-slate-200 shadow-md hover:shadow-2xl transition-all duration-300 hover:-translate-y-1.5 flex flex-col h-full group">
+                    <div class="relative h-60 w-full overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?q=80&w=870" alt="Headphones" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <span class="absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-bold text-white bg-gradient-to-r from-pink-500 to-rose-500">30% OFF</span>
+                        <span class="absolute bottom-4 right-4 px-3 py-1.5 rounded-xl text-sm font-extrabold text-white bg-slate-900/80">₹3,499</span>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="text-xl font-bold text-slate-900 group-hover:text-indigo-600">Wireless Noise-Cancel Headphones</h3>
+                        <p class="mt-2 text-slate-600 text-xs leading-relaxed flex-grow">40hr battery, deep bass, premium comfort.</p>
+                        <button class="mt-4 w-full py-3 rounded-2xl bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 text-white font-bold text-sm"><i class="fa-solid fa-cart-shopping"></i> Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CARD 4 -->
+            <div class="w-full sm:w-1/2 lg:w-1/3 px-4 mb-8">
+                <div class="bg-white rounded-3xl overflow-hidden border-slate-200 shadow-md hover:shadow-2xl transition-all duration-300 hover:-translate-y-1.5 flex flex-col h-full group">
+                    <div class="relative h-60 w-full overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?q=80&w=764" alt="Backpack" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <span class="absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-bold text-white bg-gradient-to-r from-indigo-500 to-purple-500">Trending</span>
+                        <span class="absolute bottom-4 right-4 px-3 py-1.5 rounded-xl text-sm font-extrabold text-white bg-slate-900/80">₹1,299</span>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="text-xl font-bold text-slate-900 group-hover:text-indigo-600">Travel Backpack 30L</h3>
+                        <p class="mt-2 text-slate-600 text-xs leading-relaxed flex-grow">Water resistant, laptop compartment.</p>
+                        <button class="mt-4 w-full py-3 rounded-2xl bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 text-white font-bold text-sm"><i class="fa-solid fa-cart-shopping"></i> Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CARD 5 -->
+            <div class="w-full sm:w-1/2 lg:w-1/3 px-4 mb-8">
+                <div class="bg-white rounded-3xl overflow-hidden border-slate-200 shadow-md hover:shadow-2xl transition-all duration-300 hover:-translate-y-1.5 flex-col h-full group">
+                    <div class="relative h-60 w-full overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1585386959984-a4155224a1ad?q=80&w=870" alt="Sunglasses" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <span class="absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-bold text-white bg-gradient-to-r from-purple-500 to-pink-500">UV400</span>
+                        <span class="absolute bottom-4 right-4 px-3 py-1.5 rounded-xl text-sm font-extrabold text-white bg-slate-900/80">₹899</span>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="text-xl font-bold text-slate-900 group-hover:text-indigo-600">Classic Aviator Sunglasses</h3>
+                        <p class="mt-2 text-slate-600 text-xs leading-relaxed flex-grow">Polarized lenses, metal frame.</p>
+                        <button class="mt-4 w-full py-3 rounded-2xl bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 text-white font-bold text-sm"><i class="fa-solid fa-cart-shopping"></i> Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CARD 6 -->
+            <div class="w-full sm:w-1/2 lg:w-1/3 px-4 mb-8">
+                <div class="bg-white rounded-3xl overflow-hidden border border-slate-200 shadow-md hover:shadow-2xl transition-all duration-300 hover:-translate-y-1.5 flex flex-col h-full group">
+                    <div class="relative h-60 w-full overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?q=80&w=1025" alt="Sneakers" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <span class="absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-bold text-white bg-gradient-to-r from-pink-500 to-rose-500">Limited</span>
+                        <span class="absolute bottom-4 right-4 px-3 py-1.5 rounded-xl text-sm font-extrabold text-white bg-slate-900/80">₹3,199</span>
+                    </div>
+                    <div class="p-6 flex-col flex-grow">
+                        <h3 class="text-xl font-bold text-slate-900 group-hover:text-indigo-600">Casual Street Sneakers</h3>
+                        <p class="mt-2 text-slate-600 text-xs leading-relaxed flex-grow">Breathable, lightweight design.</p>
+                        <button class="mt-4 w-full py-3 rounded-2xl bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 text-white font-bold text-sm"><i class="fa-solid fa-cart-shopping"></i> Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CARD 7 -->
+            <div class="w-full sm:w-1/2 lg:w-1/3 px-4 mb-8">
+                <div class="bg-white rounded-3xl overflow-hidden border border-slate-200 shadow-md hover:shadow-2xl transition-all duration-300 hover:-translate-y-1.5 flex flex-col h-full group">
+                    <div class="relative h-60 w-full overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1583394838336-acd977736f90?q=80&w=880" alt="Wallet" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <span class="absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-bold text-white bg-gradient-to-r from-indigo-500 to-purple-500">New</span>
+                        <span class="absolute bottom-4 right-4 px-3 py-1.5 rounded-xl text-sm font-extrabold text-white bg-slate-900/80">₹699</span>
+                    </div>
+                    <div class="p-6 flex-col flex-grow">
+                        <h3 class="text-xl font-bold text-slate-900 group-hover:text-indigo-600">Leather Men's Wallet</h3>
+                        <p class="mt-2 text-slate-600 text-xs leading-relaxed flex-grow">Genuine leather, 8 card slots.</p>
+                        <button class="mt-4 w-full py-3 rounded-2xl bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 text-white font-bold text-sm"><i class="fa-solid fa-cart-shopping"></i> Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CARD 8 -->
+            <div class="w-full sm:w-1/2 lg:w-1/3 px-4 mb-8">
+                <div class="bg-white rounded-3xl overflow-hidden border-slate-200 shadow-md hover:shadow-2xl transition-all duration-300 hover:-translate-y-1.5 flex-col h-full group">
+                    <div class="relative h-60 w-full overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1546867756-23b7d1f2a6fa?q=80&w=800" alt="Bottle" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <span class="absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-bold text-white bg-gradient-to-r from-purple-500 to-pink-500">Eco</span>
+                        <span class="absolute bottom-4 right-4 px-3 py-1.5 rounded-xl text-sm font-extrabold text-white bg-slate-900/80">₹549</span>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="text-xl font-bold text-slate-900 group-hover:text-indigo-600">Steel Water Bottle 1L</h3>
+                        <p class="mt-2 text-slate-600 text-xs leading-relaxed flex-grow">Keeps cold for 24hrs, leak proof.</p>
+                        <button class="mt-4 w-full py-3 rounded-2xl bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 text-white font-bold text-sm"><i class="fa-solid fa-cart-shopping"></i> Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CARD 9 -->
+            <div class="w-full sm:w-1/2 lg:w-1/3 px-4 mb-8">
+                <div class="bg-white rounded-3xl overflow-hidden border border-slate-200 shadow-md hover:shadow-2xl transition-all duration-300 hover:-translate-y-1.5 flex flex-col h-full group">
+                    <div class="relative h-60 w-full overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1585155770447-2f66e2a397b5?q=80&w=870" alt="Perfume" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <span class="absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-bold text-white bg-gradient-to-r from-pink-500 to-rose-500">Premium</span>
+                        <span class="absolute bottom-4 right-4 px-3 py-1.5 rounded-xl text-sm font-extrabold text-white bg-slate-900/80">₹1,899</span>
+                    </div>
+                    <div class="p-6 flex-col flex-grow">
+                        <h3 class="text-xl font-bold text-slate-900 group-hover:text-indigo-600">Luxury Perfume 100ml</h3>
+                        <p class="mt-2 text-slate-600 text-xs leading-relaxed flex-grow">Long lasting fragrance for men & women.</p>
+                        <button class="mt-4 w-full py-3 rounded-2xl bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 text-white font-bold text-sm"><i class="fa-solid fa-cart-shopping"></i> Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION - EKADAM CHOTA -->
+    <section id="about" class="py-10 bg-gradient-to-br from-indigo-500/5 via-purple-500/5 to-pink-500/5 border-y border-slate-200">
+        <div class="max-w-3xl mx-auto px-4 text-center">
+            <h2 class="text-2xl font-bold text-slate-900">About NovaStore</h2>
+            <div class="mt-2 w-16 h-1 bg-gradient-to-r from-indigo-500 to-pink-500 mx-auto rounded-full mb-3"></div>
+            <p class="text-slate-600 text-sm leading-relaxed">
+                NovaStore is your one-stop online shop for fashion, gadgets & lifestyle products. We provide quality products with fast delivery and 24/7 support.
+            </p>
+        </div>
+    </section>
+
+    <!-- Footer / Contact -->
+    <footer id="contact" class="bg-white text-slate-600 py-10 mt-auto border-t border-slate-200">
+        <div class="h-1 w-full bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 -mt-10 mb-10"></div>
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <h4 class="text-lg font-bold text-slate-900 mb-2">Contact Us</h4>
+            <p class="text-sm">Email: purvadhabai@gmail.com | Phone: +91 7499489822</p>
+            <p class="text-xs mt-4">NovaStore &copy; 2026. Responsive Product Showcase using Tailwind CSS Flexbox.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

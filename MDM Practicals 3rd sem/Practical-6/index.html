@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marks Calculator</title>
+    <!-- SAHI TAILWIND CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-br from-slate-500 via-blue-300 to-purple-100 text-gray-700 min-h-screen p-4 sm:p-8">
+
+    <div class="max-w-xl mx-auto bg-white bg-opacity-60 p-4 sm:p-6 rounded-xl shadow-md border-white border-opacity-40 mt-5 sm:mt-10">
+
+        <h1 class="text-2xl sm:text-3xl font-black text-slate-800 mb-2">Practical 6</h1>
+        <h3 class="text-xl font-bold text-slate-600 mb-6">Marks Calculator</h3>
+
+        <!-- SIRF YE DIV ADD KIYA TABLE KO SCROLL KARNE KE LIYE -->
+        <div class="overflow-x-auto">
+            <table class="w-full mb-6 text-left border-separate space-y-2">
+                <thead>
+                    <tr class="text-slate-800 font-bold">
+                        <th class="pb-2 pr-4">#</th>
+                        <th class="pb-2">SUBJECTS</th>
+                        <th class="pb-2">MARKS</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="py-2">1</td>
+                        <td class="font-medium">DMGT</td>
+                        <td><input type="number" id="S1" placeholder="Enter Marks" class="w-full border-gray-400 rounded px-2 py-1 bg-white text-gray-800 focus:outline-none focus:ring-2 focus:ring-blue-500"></td>
+                    </tr>
+                    <tr>
+                        <td class="py-2">2</td>
+                        <td class="font-medium">MDM WD</td>
+                        <td><input type="number" id="S2" placeholder="Enter Marks" class="w-full border-gray-400 rounded px-2 py-1 bg-white text-gray-800 focus:outline-none focus:ring-2 focus:ring-blue-500"></td>
+                    </tr>
+                    <tr>
+                        <td class="py-2">3</td>
+                        <td class="font-medium">CAO</td>
+                        <td><input type="number" id="S3" placeholder="Enter Marks" class="w-full border-gray-400 rounded px-2 py-1 bg-white text-gray-800 focus:outline-none focus:ring-2 focus:ring-blue-500"></td>
+                    </tr>
+                    <tr>
+                        <td class="py-2">4</td>
+                        <td class="font-medium">ES</td>
+                        <td><input type="number" id="S4" placeholder="Enter Marks" class="w-full border-gray-400 rounded px-2 py-1 bg-white text-gray-800 focus:outline-none focus:ring-2 focus:ring-blue-500"></td>
+                    </tr>
+                    <tr>
+                        <td class="py-2">5</td>
+                        <td class="font-medium">ED</td>
+                        <td><input type="number" id="S5" placeholder="Enter Marks" class="w-full border-gray-400 rounded px-2 py-1 bg-white text-gray-800 focus:outline-none focus:ring-2 focus:ring-blue-500"></td>
+                    </tr>
+                    <tr>
+                        <td colspan="3" align="center" class="pt-4">
+                            <button class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-6 rounded shadow cursor-pointer transition dynamics" onclick="Calc()">CALCULATE</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- TOTAL MARKS with Blue Background -->
+        <div class="bg-blue-200 p-3 rounded-lg mt-4 border-l-4 border-blue-600">
+            <h1 class="text-lg font-bold text-slate-700">TOTAL MARKS</h1>
+            <h1 id="totalMarks" class="text-2xl font-black text-blue-600 min-h-[32px]"></h1>
+        </div>
+
+        <!-- PERCENTAGE with Purple Background -->
+        <div class="bg-purple-100 p-3 rounded-lg mt-4 border-l-4 border-purple-600">
+            <h1 class="text-lg font-bold text-slate-700">Percentage</h1>
+            <h1 id="percent" class="text-2xl font-black text-purple-600 min-h-[32px]"></h1>
+        </div>
+
+        <!-- GRADE with Green Background -->
+        <div class="bg-emerald-100 p-3 rounded-lg mt-4 border-l-4 border-emerald-600">
+            <h1 class="text-lg font-bold text-slate-700">Grade</h1>
+            <h1 id="grade" class="text-2xl font-black text-emerald-600 min-h-[32px]"></h1>
+        </div>
+    </div>
+
+    <script>
+        function Calc() {
+            let sub1 = Number(document.getElementById("S1").value);
+            let sub2 = Number(document.getElementById("S2").value);
+            let sub3 = Number(document.getElementById("S3").value);
+            let sub4 = Number(document.getElementById("S4").value);
+            let sub5 = Number(document.getElementById("S5").value);
+
+            let total = sub1 + sub2 + sub3 + sub4 + sub5;
+            let per = (total / 500) * 100;
+            let GRADE = "F";
+
+            if (per >= 75) {
+                GRADE = "A";
+            } else if (per >= 60 && per < 75) {
+                GRADE = "B";
+            } else if (per >= 50 && per < 60) {
+                GRADE = "C";
+            } else if (per >= 45 && per < 50) {
+                GRADE = "D";
+            } else {
+                GRADE = "Fail";
+            }
+
+            document.getElementById("totalMarks").innerText = total;
+            document.getElementById("percent").innerText = per + "%";
+            document.getElementById("grade").innerText = GRADE;
+        }
+    </script>
+</body>
+</html>
