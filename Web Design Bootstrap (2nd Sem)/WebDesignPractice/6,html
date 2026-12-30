@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple Tutorial</title>
+</head>
+
+<body>
+
+    <h1>HTML Tutorial Page</h1>
+
+    <!-- Explanation Section -->
+    <h2>Explanation</h2>
+    <p>
+        HTML is used to create web pages. It uses tags like heading and paragraph.
+    </p>
+
+    <p>
+        Example tags:
+    </p>
+
+    <ul>
+        <li>&lt;h1&gt; - Heading</li>
+        <li>&lt;p&gt; - Paragraph</li>
+    </ul>
+
+    <!-- Code Playground Section -->
+    <h2>Code Playground</h2>
+
+    <p>Sample Code:</p>
+
+    <code>
+    &lt;html&gt;<br>
+    &lt;body&gt;<br>
+    &lt;h1&gt;Hello&lt;/h1&gt;<br>
+    &lt;p&gt;This is a simple page&lt;/p&gt;<br>
+    &lt;/body&gt;<br>
+    &lt;/html&gt;
+    </code>
+
+    <p>Copy this code and try it yourself.</p>
+
+</body>
+</html>
